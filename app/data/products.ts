@@ -1,6 +1,6 @@
 // app/data/products.ts
 
-export const PAYMENT_LINK = "https://mpago.la/XXXXXXX";
+export const PAYMENT_LINK = "https://link.mercadopago.com.ar/vantasigilproduct";
 
 export type Categoria = "joyeria" | "indumentaria" | "objetos" | "prints";
 
