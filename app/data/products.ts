@@ -14,7 +14,7 @@ export const capsulas: Record<Categoria, Producto[]> = {
   joyeria: [],
   indumentaria: [],
   objetos: [],
-  prints: [],
+  prints: [ { titulo: "Arab Print", precio: "$15.000", imagen: "/images/objects/black_grey_arabprint.webp" },],
 };
 
 export const categoriaLabels: Record<Categoria, string> = {
