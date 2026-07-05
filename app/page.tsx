@@ -34,7 +34,6 @@ const designs = [
   "/images/objects/vanta_hoodie_closeup.webp",
   "/images/objects/vanta_pants_closeup.webp",
   "/images/objects/metal_elephants.webp",
-  "/images/objects/elephants_shirt_back.webp",
    "/images/objects/varios_wantodo.webp",
    "/images/objects/freehand.webp",
    "/images/objects/black_grey_arabprint.webp",
