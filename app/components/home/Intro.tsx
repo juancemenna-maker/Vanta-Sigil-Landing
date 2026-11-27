@@ -1,0 +1,245 @@
+"use client";
+
+import Image from "next/image";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { RegMarks } from "../ui";
+import { getLenis } from "@/app/lib/scroll";
+
+const FRAMES = [
+  { src: "/images/objects/vantahoodie.webp", cap: "Drop 002 — Concrete", pos: "50% 30%" },
+  { src: "/images/objects/drop001_alientech_shirt.webp", cap: "Drop 001 — Alien Tech", pos: "50% 25%" },
+  { src: "/images/objects/elephants_shirt_back.webp", cap: "VS—AP—002 — Elephants", pos: "50% 35%" },
+];
+
+const ease = [0.22, 1, 0.36, 1] as const;
+const TITLE = "VANTA SIGIL".split("");
+
+/** Ritual preloader: •●• assembles, counter, curtain lifts. Once per session. */
+function Loader({ onDone }: { onDone: () => void }) {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    getLenis()?.stop();
+    let v = 0;
+    let done: ReturnType<typeof setTimeout>;
+    const id = setInterval(() => {
+      v = Math.min(100, v + Math.ceil(Math.random() * 9));
+      setN(v);
+      if (v >= 100) {
+        clearInterval(id);
+        done = setTimeout(onDone, 450);
+      }
+    }, 70);
+    return () => {
+      clearInterval(id);
+      clearTimeout(done);
+      getLenis()?.start();
+    };
+  }, [onDone]);
+
+  return (
+    <motion.div
+      className="fixed inset-0 z-[80] flex flex-col items-center justify-center bg-ink"
+      initial={{ clipPath: "inset(0 0 0% 0)" }}
+      animate={{ clipPath: "inset(0 0 0% 0)" }}
+      exit={{ clipPath: "inset(0 0 100% 0)" }}
+      transition={{ duration: 1.1, ease: [0.76, 0, 0.24, 1] }}
+    >
+      <div className="flex items-center gap-3 text-bone" aria-hidden>
+        {["•", "●", "•"].map((c, i) => (
+          <motion.span
+            key={i}
+            initial={{ opacity: 0, scale: 0.4 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.15 + (i === 1 ? 0 : 0.35), duration: 0.8, ease }}
+            className={i === 1 ? "text-[26px]" : "text-[14px]"}
+          >
+            {c}
+          </motion.span>
+        ))}
+      </div>
+      <motion.p
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.7, duration: 0.8 }}
+        className="t-label mt-8 text-ash"
+      >
+        Built with intention.
+      </motion.p>
+      <span className="t-label absolute bottom-6 right-[var(--gutter)] tabular-nums text-ash">
+        {String(n).padStart(3, "0")}
+      </span>
+      <span className="t-label absolute bottom-6 left-[var(--gutter)] text-ash">Vanta Sigil — Index 00</span>
+    </motion.div>
+  );
+}
+
+export default function Intro() {
+  const reduce = useReducedMotion();
+  // "check" = first paint (plain cover, avoids flashing the hero), then
+  // "loading" (ritual preloader, first visit only) or straight to "done".
+  const [phase, setPhase] = useState<"check" | "loading" | "done">("check");
+  const [ready, setReady] = useState(false);
+  const [frame, setFrame] = useState(0);
+  const ref = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem("vs-intro") === "1";
+    } catch {}
+    const id = requestAnimationFrame(() => {
+      if (seen || reduce) {
+        setPhase("done");
+        setReady(true);
+      } else setPhase("loading");
+    });
+    return () => cancelAnimationFrame(id);
+  }, [reduce]);
+
+  const finish = useCallback(() => {
+    try {
+      sessionStorage.setItem("vs-intro", "1");
+    } catch {}
+    setPhase("done");
+    setTimeout(() => setReady(true), 250);
+  }, []);
+
+  // slow campaign loop (stand-in for a video loop)
+  useEffect(() => {
+    if (!ready) return;
+    const id = setInterval(() => setFrame((f) => (f + 1) % FRAMES.length), 6500);
+    return () => clearInterval(id);
+  }, [ready]);
+
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const imgY = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
+  const imgScale = useTransform(scrollYProgress, [0, 1], [1, 1.12]);
+  const titleY = useTransform(scrollYProgress, [0, 1], ["0%", "-60%"]);
+  const fade = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
+
+  return (
+    <>
+      {phase === "check" && <div className="fixed inset-0 z-[80] bg-ink" aria-hidden />}
+      <AnimatePresence>{phase === "loading" && <Loader onDone={finish} />}</AnimatePresence>
+
+      <section
+        ref={ref}
+        id="intro"
+        data-section="01 — Intro"
+        className="grain relative h-[100svh] min-h-[560px] overflow-hidden bg-ink"
+      >
+        {/* campaign frames */}
+        <motion.div style={{ y: imgY, scale: imgScale }} className="absolute inset-0">
+          <AnimatePresence initial={false}>
+            <motion.div
+              key={frame}
+              className="absolute inset-0"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 2.2, ease: "easeInOut" }}
+            >
+              <motion.div
+                className="absolute inset-0"
+                initial={{ scale: 1.14 }}
+                animate={{ scale: ready ? 1 : 1.14 }}
+                transition={{ duration: 9, ease: "linear" }}
+              >
+                <Image
+                  src={FRAMES[frame].src}
+                  alt=""
+                  fill
+                  preload={frame === 0}
+                  sizes="100vw"
+                  className="object-cover"
+                  style={{ objectPosition: FRAMES[frame].pos, filter: "grayscale(0.35) contrast(1.08) brightness(0.62)" }}
+                />
+              </motion.div>
+            </motion.div>
+          </AnimatePresence>
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,11,10,0.55)_0%,rgba(11,11,10,0)_30%,rgba(11,11,10,0)_55%,rgba(11,11,10,0.9)_100%)]" />
+        </motion.div>
+
+        <RegMarks inset="calc(var(--gutter) + 0px)" className="top-16 bottom-14 md:top-20" />
+
+        {/* top-left program line */}
+        <motion.div
+          style={{ opacity: fade }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: ready ? 1 : 0 }}
+          transition={{ duration: 1.2, delay: 0.9 }}
+          className="absolute left-[var(--gutter)] top-[22vh] md:top-[26vh]"
+        >
+          <p className="t-label max-w-[22ch] text-bone/80">
+            Contemporary art
+            <br />/ Tattoo
+            <br />/ Apparel
+            <br />/ Objects
+          </p>
+        </motion.div>
+
+        {/* vertical motto */}
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: ready ? 1 : 0 }}
+          transition={{ duration: 1.2, delay: 1.1 }}
+          className="t-label absolute right-[var(--gutter)] top-1/2 hidden -translate-y-1/2 text-bone/80 [writing-mode:vertical-rl] md:block"
+        >
+          Built with intention. &nbsp;•●•
+        </motion.p>
+
+        {/* giant title */}
+        <motion.h1
+          style={{ y: titleY }}
+          className="t-display absolute inset-x-0 bottom-[7vh] flex justify-center whitespace-nowrap text-[21.5vw] text-bone md:bottom-[4vh]"
+          aria-label="Vanta Sigil"
+        >
+          {TITLE.map((c, i) => (
+            <span key={i} className="inline-block overflow-hidden" aria-hidden>
+              <motion.span
+                className="inline-block"
+                initial={{ y: "102%" }}
+                animate={{ y: ready ? "0%" : "102%" }}
+                transition={{ duration: 1.5, delay: 0.1 + i * 0.045, ease }}
+              >
+                {c === " " ? " " : c}
+              </motion.span>
+            </span>
+          ))}
+        </motion.h1>
+
+        {/* bottom technical line */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: ready ? 1 : 0 }}
+          transition={{ duration: 1, delay: 1.4 }}
+          className="absolute inset-x-[var(--gutter)] bottom-3 flex items-center justify-between"
+        >
+          <AnimatePresence mode="wait">
+            <motion.span
+              key={frame}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="t-label text-ash"
+            >
+              Fig. 0{frame + 1}/0{FRAMES.length} — {FRAMES[frame].cap}
+            </motion.span>
+          </AnimatePresence>
+          <span className="t-label flex items-center gap-3 text-ash">
+            Scroll
+            <span className="relative block h-px w-10 overflow-hidden bg-smoke">
+              <motion.span
+                className="absolute inset-y-0 left-0 w-1/2 bg-bone"
+                animate={{ x: ["-100%", "200%"] }}
+                transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+              />
+            </span>
+          </span>
+          <span className="t-label hidden text-ash md:inline">BA — 34°36′S 58°22′W</span>
+        </motion.div>
+      </section>
+    </>
+  );
+}

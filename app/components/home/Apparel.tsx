@@ -1,0 +1,138 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useLayoutEffect, useRef, useState } from "react";
+import { getPiece, statusLabels } from "@/app/data/archive";
+import { Reveal, SectionHead, SplitLines, StatusDot } from "../ui";
+
+type Slide =
+  | { kind: "img"; src: string; w: string; pos?: string; caption: string; piece?: string; tall?: boolean }
+  | { kind: "text" };
+
+const SLIDES: Slide[] = [
+  { kind: "img", src: "/images/objects/vanta_full_concept.webp", w: "34vw", caption: "Look 01 — Drop 002", piece: "vanta-hoodie", tall: true },
+  { kind: "img", src: "/images/objects/vanta_hoodie_closeup.webp", w: "22vw", caption: "Detalle — bordado sigil", piece: "vanta-hoodie" },
+  { kind: "text" },
+  { kind: "img", src: "/images/objects/drop001_alientech_shirt.webp", w: "38vw", caption: "Look 02 — Drop 001", piece: "alien-tech-shirt", tall: true },
+  { kind: "img", src: "/images/objects/vanta_pants_closeup.webp", w: "26vw", caption: "Detalle — denim lavado", piece: "vanta-pants" },
+  { kind: "img", src: "/images/objects/acid_shorts.webp", w: "30vw", caption: "Look 03", piece: "acid-shorts", tall: true },
+];
+
+function PieceTag({ id }: { id?: string }) {
+  const p = id ? getPiece(id) : undefined;
+  if (!p) return null;
+  return (
+    <Link href={`/archive/${p.id}`} className="group/tag mt-3 grid grid-cols-[auto_1fr_auto] items-baseline gap-x-4 border-t border-smoke pt-2">
+      <span className="t-label text-ash">{p.code}</span>
+      <span className="t-label link-line justify-self-start">{p.title}</span>
+      <StatusDot status={p.status} label={`${p.edition} · ${statusLabels[p.status]}`} />
+    </Link>
+  );
+}
+
+/** Desktop: pinned horizontal campaign track. Mobile: native swipe with snap. */
+export default function Apparel() {
+  const ref = useRef<HTMLElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  const [dist, setDist] = useState(0);
+
+  useLayoutEffect(() => {
+    const measure = () => {
+      if (!track.current) return;
+      setDist(Math.max(0, track.current.scrollWidth - window.innerWidth));
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, []);
+
+  const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const x = useTransform(p, [0.05, 0.95], [0, -dist]);
+  const progress = useTransform(p, [0.05, 0.95], [0, 1]);
+
+  return (
+    <>
+      <section id="apparel" data-section="03 — Apparel" className="bg-ink px-[var(--gutter)] pt-10">
+        <SectionHead n="03" label="Apparel" aside="Wearable objects — 1/1" />
+        <div className="mt-16 grid grid-cols-12 items-end gap-y-8 md:mt-24">
+          <h2 className="t-display col-span-12 text-[19vw] md:col-span-8 md:text-[11vw]">
+            <SplitLines lines={["Wearable", "Objects"]} />
+          </h2>
+          <Reveal className="col-span-12 md:col-span-3 md:col-start-10">
+            <p className="t-body">
+              Prendas intervenidas a mano con lavandina, pintura y bordado. Sin molde, sin repetición: cada pieza
+              existe una vez y lleva su número.
+            </p>
+            <Link href="/archive?cat=apparel" className="t-label link-line mt-6 inline-block">
+              Ver piezas disponibles →
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* desktop pinned track */}
+      <section ref={ref} className="relative hidden bg-ink md:block" style={{ height: `calc(100vh + ${dist}px)` }}>
+        <div className="sticky top-0 flex h-screen items-center overflow-hidden">
+          <motion.div ref={track} style={{ x }} className="flex items-end gap-[3vw] pl-[var(--gutter)] pr-[12vw]">
+            {SLIDES.map((s, i) =>
+              s.kind === "text" ? (
+                <div key={i} className="flex h-[72vh] w-[24vw] shrink-0 flex-col justify-between border-l border-smoke pl-6">
+                  <p className="t-label text-ash">Collection note</p>
+                  <div>
+                    <p className="t-wide text-[2.4vw] leading-[1.05]">
+                      Lavandina
+                      <br />
+                      sobre negro.
+                    </p>
+                    <p className="t-body mt-6 text-[13px]">
+                      El blanqueado quema el color hasta dejar la estructura. Lo que queda es un sigilo que no se puede
+                      planear del todo — la mitad la decide la tela.
+                    </p>
+                  </div>
+                  <p className="t-label text-ash">•●•</p>
+                </div>
+              ) : (
+                <figure key={i} className="shrink-0" style={{ width: s.w }}>
+                  <Link href={s.piece ? `/archive/${s.piece}` : "#"} className="group relative block overflow-hidden" style={{ height: s.tall ? "76vh" : "52vh" }}>
+                    <Image src={s.src} alt={s.caption} fill sizes="40vw" className="object-cover transition duration-[1.4s] ease-[var(--ease-out)] group-hover:scale-[1.04]" style={{ objectPosition: s.pos }} />
+                    <span className="t-label absolute left-3 top-3 text-bone mix-blend-difference">{String(i + 1).padStart(2, "0")}</span>
+                  </Link>
+                  <figcaption className="t-label mt-2 text-ash">{s.caption}</figcaption>
+                  <PieceTag id={s.piece} />
+                </figure>
+              )
+            )}
+            <Link href="/archive?cat=apparel" className="group flex h-[72vh] w-[22vw] shrink-0 flex-col items-start justify-end border-l border-smoke pl-6">
+              <span className="t-display text-[6vw] transition group-hover:translate-x-2">Archive →</span>
+              <span className="t-label mt-3 text-ash">Todas las piezas, vendidas incluidas</span>
+            </Link>
+          </motion.div>
+
+          <div className="absolute inset-x-[var(--gutter)] bottom-6 flex items-center gap-4">
+            <span className="t-label text-ash">Scroll →</span>
+            <div className="relative h-px flex-1 bg-smoke">
+              <motion.span style={{ scaleX: progress }} className="absolute inset-0 origin-left bg-bone" />
+            </div>
+            <span className="t-label text-ash">0{SLIDES.length}</span>
+          </div>
+        </div>
+      </section>
+
+      {/* mobile swipe */}
+      <section className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto bg-ink px-[var(--gutter)] pb-24 pt-14 md:hidden">
+        {SLIDES.filter((s): s is Extract<Slide, { kind: "img" }> => s.kind === "img").map((s, i) => (
+          <figure key={i} className="w-[78vw] shrink-0 snap-start">
+            <Link href={s.piece ? `/archive/${s.piece}` : "#"} className="relative block aspect-[3/4] overflow-hidden">
+              <Image src={s.src} alt={s.caption} fill sizes="80vw" className="object-cover" />
+            </Link>
+            <figcaption className="t-label mt-2 text-ash">{s.caption}</figcaption>
+            <PieceTag id={s.piece} />
+          </figure>
+        ))}
+      </section>
+      <div className="h-24 bg-ink md:h-40" />
+    </>
+  );
+}

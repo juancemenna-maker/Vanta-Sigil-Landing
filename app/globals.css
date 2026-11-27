@@ -1,71 +1,118 @@
 @import "tailwindcss";
 
+/* ── VANTA SIGIL TOKENS ───────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #0b0b0a;        /* base black, slightly warm */
+  --ink-2: #131312;      /* raised surface */
+  --bone: #e9e6df;       /* primary light, paper-like */
+  --ash: #8d8a83;        /* secondary text */
+  --smoke: #3a3936;      /* lines / disabled */
+  --oxide: #a3684a;      /* single accent: used for status only */
+  --paper: #ecebe6;      /* light theme (print series) */
+  --gutter: clamp(16px, 2.4vw, 40px);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-bone: var(--bone);
+  --color-ash: var(--ash);
+  --color-smoke: var(--smoke);
+  --color-oxide: var(--oxide);
+  --color-paper: var(--paper);
+  --font-display: var(--font-archivo);
+  --font-mono: var(--font-plex-mono);
+  --font-sans: var(--font-archivo);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--ink);
+  color: var(--bone);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-html,
 body {
-  overflow-x: hidden;
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--ink);
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  overflow-x: clip;
 }
 
-/* HIDE SCROLLBAR */
-
-.scrollbar-hide {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+::selection {
+  background: var(--bone);
+  color: var(--ink);
 }
 
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* ── TYPE SYSTEM ──────────────────────────────────────── */
+/* Display: Archivo condensed, sculptural, uppercase. */
+.t-display {
+  font-family: var(--font-archivo);
+  font-stretch: 62%;
+  font-weight: 600;
+  text-transform: uppercase;
+  line-height: 0.82;
+  letter-spacing: -0.01em;
+}
+.t-wide {
+  font-family: var(--font-archivo);
+  font-stretch: 125%;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+/* Technical micro labels: mono, small, tracked. */
+.t-label {
+  font-family: var(--font-plex-mono);
+  font-size: 10.5px;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.t-body {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ash);
+  max-width: 38ch;
 }
 
-/* CUSTOM CURSOR */
+/* Registration mark: the "+" used as a structural element */
+.reg::before, .reg::after { content: ""; position: absolute; background: currentColor; }
+.reg { position: absolute; width: 11px; height: 11px; color: var(--bone); opacity: 0.6; }
+.reg::before { left: 5px; top: 0; width: 1px; height: 11px; }
+.reg::after { top: 5px; left: 0; height: 1px; width: 11px; }
 
-* {
-  cursor: none;
-}
-
-.cursor-dot {
-  width: 10px;
-  height: 10px;
-  background: white;
-  position: fixed;
-  border-radius: 999px;
+/* Film grain — very subtle, static (no animated noise) */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   pointer-events: none;
-  z-index: 9999;
-  mix-blend-mode: difference;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  mix-blend-mode: overlay;
 }
 
-.cursor-outline {
-  width: 40px;
-  height: 40px;
-  border: 1px solid rgba(255,255,255,0.4);
-  position: fixed;
-  border-radius: 999px;
-  pointer-events: none;
-  z-index: 9999;
-  transition: transform 0.15s ease-out;
-}
+/* Treatment for casual tattoo photos: unify into the black/bone system */
+.mono-img { filter: grayscale(1) contrast(1.08) brightness(0.92); transition: filter 0.9s var(--ease-out); }
+.group:hover .mono-img, .mono-img:hover { filter: grayscale(0) contrast(1) brightness(1); }
 
-.embla-slide {
-  transform: translate3d(0, 0, 0);
+/* White-paper drawings → light ink on black */
+.ink-invert { filter: invert(1) grayscale(1) contrast(1.15); mix-blend-mode: screen; }
+
+.link-line { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.5s var(--ease-out); }
+.link-line:hover, .link-line:focus-visible { background-size: 100% 1px; }
+
+:focus-visible { outline: 1px solid var(--bone); outline-offset: 3px; }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

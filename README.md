@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# VANTA SIGIL — Mockup v1 (rama `redesign/mockup-v1`)
 
-## Getting Started
+Mockup interactivo de calidad media para validar dirección creativa, storytelling y navegación.
+No es la versión final de producción.
 
-First, run the development server:
+## Recorrido (home)
+| # | Sección | Ritmo | Qué valida |
+|---|---|---|---|
+| 00 | Preloader •●• | mínimo | Ritual de entrada (solo la 1ª visita por sesión) |
+| 01 | Intro | cinematográfico | Loop de campaña a pantalla completa, título monumental, marcas de registro "+" |
+| — | Manifesto | mínimo | "Built with intention." se revela palabra por palabra con el scroll |
+| 02 | Visual Language | denso / editorial | Collage de sigilos y personajes con parallax a distintas profundidades |
+| — | Interlude | cinematográfico | Una imagen se abre a pantalla completa con el scroll |
+| 03 | Apparel | campaña horizontal | Recorrido horizontal fijado (desktop), deslizamiento nativo (mobile), cada look enlaza a su pieza |
+| 04 | Drops / Archive | estructurado (archivo) | Índice de drops con preview que sigue al cursor + grilla curada |
+| 05 | Tattoo | editorial | Fotos unificadas en monocromo (color al hover) + reserva guiada por WhatsApp |
+| 06 | Sound | mínimo | Capa musical (lista mock + drone generado en el toggle "Sound") |
+| 07 | Contact / footer | mínimo | Wordmark monumental |
 
+## Páginas
+- `/archive`: archivo completo con filtros, vista grilla/lista, "solo disponibles". Las piezas vendidas quedan como "Ida".
+- `/archive/[id]`: ficha de pieza 1/1 con código, edición, técnica, estado y compra (Mercado Pago) o consulta (WhatsApp).
+- `/drops/[slug]`: cada drop tiene su propia dirección de arte (`forest`, `concrete`, `paper`, `signal`). El próximo drop tiene cuenta regresiva y lista de acceso anticipado.
+- `/capsulas/*` redirige a `/archive`.
+
+## Sistema
+- Tipografía: Archivo (condensada para display, expandida para frases) + IBM Plex Mono para etiquetas técnicas.
+- Color: negro cálido `#0b0b0a`, hueso `#e9e6df`, gris ceniza; un único acento óxido, usado solo para estados.
+- Símbolos: `•●•` (marca / loader / firma) y `+` (marcas de registro de imprenta que enmarcan imágenes).
+- Respeta `prefers-reduced-motion`. Se eliminó el cursor custom (ocultaba el cursor del sistema).
+
+## Placeholder a reemplazar
+Todo lo marcado `// MOCK` en `app/data/archive.ts`: fechas, ediciones, técnicas, estados, fecha del Drop 002,
+nombres de las transmisiones de Sound. También son placeholder la copy del glosario de símbolos (Visual Language)
+y la línea "Envíos a todo el país / certificado numerado" en la ficha de pieza.
+
+## Desarrollo
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

@@ -1,24 +1,13 @@
+import Link from "next/link";
+
 export default function Success() {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center text-white bg-black px-6 text-center">
-      
-      <h1 className="text-4xl font-bold uppercase mb-4">
-        Payment Approved
-      </h1>
-
-      <p className="text-white/60 mb-8">
-        Thanks for your purchase. Your print is ready to download.
-      </p>
-
-      {/* 🔥 DESCARGA SIMPLE */}
-      <a
-        href="/downloads/print-pack.zip"
-        download
-        className="px-6 py-3 bg-white text-black font-bold uppercase rounded-full hover:scale-105 transition"
-      >
-        Download Print
-      </a>
-
-    </div>
+    <main className="flex min-h-screen flex-col items-center justify-center bg-ink px-6 text-center">
+      <p className="t-label text-ash">•●•</p>
+      <h1 className="t-display mt-6 text-[18vw] md:text-[9vw]">Recibido</h1>
+      <p className="t-body mx-auto mt-6 text-center">Gracias. Tu pieza ya está en camino a su lugar. Te escribimos con los detalles del envío.</p>
+      <a href="/downloads/print-pack.zip" download className="t-label mt-10 bg-bone px-6 py-4 text-ink">Descargar print</a>
+      <Link href="/archive" className="t-label link-line mt-6 text-ash">Volver al archive</Link>
+    </main>
   );
 }
