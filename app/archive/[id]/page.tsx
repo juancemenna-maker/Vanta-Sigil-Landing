@@ -22,8 +22,8 @@ export default async function PiecePage({ params }: { params: Promise<{ id: stri
 
   const drop = p.drop ? getDrop(p.drop) : undefined;
   const idx = pieces.findIndex((x) => x.id === p.id);
-  const next = pieces[(idx + 1) % pieces.length];
-  const prev = pieces[(idx - 1 + pieces.length) % pieces.length];
+  const next = idx < pieces.length - 1 ? pieces[idx + 1] : null;
+  const prev = idx > 0 ? pieces[idx - 1] : null;
   const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Hola! Me interesa ${p.code} — ${p.title}.`)}`;
   const buyable = p.status === "available" && p.price?.startsWith("$");
 
@@ -100,13 +100,13 @@ export default async function PiecePage({ params }: { params: Promise<{ id: stri
       </section>
 
       <nav className="grid grid-cols-2 border-y border-smoke bg-ink">
-        <Link href={`/archive/${prev.id}`} className="group border-r border-smoke px-[var(--gutter)] py-10">
-          <span className="t-label text-ash">← {prev.code}</span>
-          <span className="t-display mt-2 block text-[7vw] transition group-hover:-translate-x-2 md:text-[3.5vw]">{prev.title}</span>
+        <Link href={prev ? `/archive/${prev.id}` : "/archive"} className="group border-r border-smoke px-[var(--gutter)] py-10">
+          <span className="t-label text-ash">← {prev ? prev.code : "Inicio del archivo"}</span>
+          <span className="t-display mt-2 block text-[7vw] transition group-hover:-translate-x-2 md:text-[3.5vw]">{prev ? prev.title : "Archive"}</span>
         </Link>
-        <Link href={`/archive/${next.id}`} className="group px-[var(--gutter)] py-10 text-right">
-          <span className="t-label text-ash">{next.code} →</span>
-          <span className="t-display mt-2 block text-[7vw] transition group-hover:translate-x-2 md:text-[3.5vw]">{next.title}</span>
+        <Link href={next ? `/archive/${next.id}` : "/archive"} className="group px-[var(--gutter)] py-10 text-right">
+          <span className="t-label text-ash">{next ? next.code : "Fin del archivo"} →</span>
+          <span className="t-display mt-2 block text-[7vw] transition group-hover:translate-x-2 md:text-[3.5vw]">{next ? next.title : "Archive"}</span>
         </Link>
       </nav>
       <Footer />

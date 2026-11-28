@@ -19,10 +19,11 @@ export default async function DropPage({ params }: { params: Promise<{ slug: str
   if (!drop) notFound();
   const items = pieces.filter((p) => p.drop === drop.slug);
   const i = drops.findIndex((d) => d.slug === slug);
-  const next = drops[(i + 1) % drops.length];
+  // no wrap-around: the last drop ends the sequence instead of looping back
+  const next = i < drops.length - 1 ? drops[i + 1] : null;
   return (
     <main>
-      <DropView drop={drop} items={items} next={next} />
+      <DropView drop={drop} items={items} next={next} position={i + 1} total={drops.length} />
       <Footer />
     </main>
   );

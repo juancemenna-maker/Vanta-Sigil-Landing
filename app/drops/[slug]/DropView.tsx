@@ -45,7 +45,19 @@ function Countdown({ at, line }: { at: string; line: string }) {
   );
 }
 
-export default function DropView({ drop, items, next }: { drop: Drop; items: Piece[]; next: Drop }) {
+export default function DropView({
+  drop,
+  items,
+  next,
+  position,
+  total,
+}: {
+  drop: Drop;
+  items: Piece[];
+  next: Drop | null;
+  position: number;
+  total: number;
+}) {
   const t = THEMES[drop.theme];
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -82,6 +94,16 @@ export default function DropView({ drop, items, next }: { drop: Drop; items: Pie
           </motion.div>
         )}
         <RegMarks inset="var(--gutter)" className="top-16 bottom-6" />
+
+        {/* way back: always visible at the top of every drop */}
+        <div className="absolute inset-x-[calc(var(--gutter)+22px)] top-[4.6rem] z-10 flex items-baseline justify-between md:top-24">
+          <Link href="/#drops" className="t-label link-line" style={{ color: t.fg }}>
+            ← Drops
+          </Link>
+          <span className="t-label" style={{ color: t.muted }}>
+            {String(position).padStart(2, "0")} / {String(total).padStart(2, "0")}
+          </span>
+        </div>
 
         <motion.div style={{ y: numY }} className="absolute inset-x-[var(--gutter)] bottom-6 grid grid-cols-12 items-end">
           <div className="col-span-12 md:col-span-9">
@@ -170,11 +192,32 @@ export default function DropView({ drop, items, next }: { drop: Drop; items: Pie
         </section>
       )}
 
-      {/* NEXT */}
-      <Link href={`/drops/${next.slug}`} className="group block px-[var(--gutter)] pb-10 pt-6" style={{ borderTop: `1px solid ${t.line}` }}>
-        <span className="t-label" style={{ color: t.muted }}>Siguiente — Drop {next.number}</span>
-        <span className="t-display mt-2 block text-[18vw] transition duration-700 group-hover:translate-x-4 md:text-[11vw]">{next.title} →</span>
-      </Link>
+      {/* END OF DROP: clear exits — next release (if any) and the way back */}
+      <nav aria-label="Navegación de drops" className="grid grid-cols-12" style={{ borderTop: `1px solid ${t.line}` }}>
+        {next ? (
+          <Link href={`/drops/${next.slug}`} className="group col-span-12 block px-[var(--gutter)] pb-10 pt-6 md:col-span-8">
+            <span className="t-label" style={{ color: t.muted }}>
+              Siguiente — Drop {next.number} · {String(position + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+            </span>
+            <span className="t-display mt-2 block text-[18vw] transition duration-700 group-hover:translate-x-4 md:text-[9vw]">{next.title} →</span>
+          </Link>
+        ) : (
+          <Link href="/archive" className="group col-span-12 block px-[var(--gutter)] pb-10 pt-6 md:col-span-8">
+            <span className="t-label" style={{ color: t.muted }}>
+              Último drop · {String(position).padStart(2, "0")} / {String(total).padStart(2, "0")} — Viste todos
+            </span>
+            <span className="t-display mt-2 block text-[18vw] transition duration-700 group-hover:translate-x-4 md:text-[9vw]">Archive →</span>
+          </Link>
+        )}
+        <div className="col-span-12 flex flex-col justify-end gap-3 px-[var(--gutter)] pb-10 pt-6 md:col-span-4 md:items-end" style={{ borderLeft: `1px solid ${t.line}` }}>
+          <Link href="/#drops" className="t-label flex w-full items-center justify-between gap-6 px-6 py-4 md:w-auto" style={{ background: t.fg, color: t.bg }}>
+            ← Volver a Drops
+          </Link>
+          <Link href="/#tattoo" className="t-label link-line" style={{ color: t.muted }}>
+            Seguir recorriendo: Tattoo ↓
+          </Link>
+        </div>
+      </nav>
     </div>
   );
 }
