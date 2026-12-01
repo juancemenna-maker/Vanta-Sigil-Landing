@@ -45,8 +45,12 @@ export default async function PiecePage({ params }: { params: Promise<{ id: stri
             <dl className="mt-10 grid grid-cols-3 gap-y-3 border-t border-smoke pt-4">
               <dt className="t-label text-ash">Edición</dt>
               <dd className="t-label col-span-2">{p.edition}</dd>
-              <dt className="t-label text-ash">Técnica</dt>
-              <dd className="t-label col-span-2">{p.medium}</dd>
+              {p.medium && (
+                <>
+                  <dt className="t-label text-ash">Técnica</dt>
+                  <dd className="t-label col-span-2">{p.medium}</dd>
+                </>
+              )}
               <dt className="t-label text-ash">Año</dt>
               <dd className="t-label col-span-2">{p.year}</dd>
               {drop && (

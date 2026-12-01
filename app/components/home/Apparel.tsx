@@ -4,21 +4,32 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useLayoutEffect, useRef, useState } from "react";
-import { getPiece, statusLabels } from "@/app/data/archive";
+import { getPiece, piecesIn, statusLabels } from "@/app/data/archive";
 import { Reveal, SectionHead, SplitLines, StatusDot } from "../ui";
 
 type Slide =
   | { kind: "img"; src: string; w: string; pos?: string; caption: string; piece?: string; tall?: boolean }
   | { kind: "text" };
 
-const SLIDES: Slide[] = [
-  { kind: "img", src: "/images/objects/vanta_full_concept.webp", w: "34vw", caption: "Look 01 — Drop 002", piece: "vanta-hoodie", tall: true },
-  { kind: "img", src: "/images/objects/vanta_hoodie_closeup.webp", w: "22vw", caption: "Detalle — bordado sigil", piece: "vanta-hoodie" },
-  { kind: "text" },
-  { kind: "img", src: "/images/objects/drop001_alientech_shirt.webp", w: "38vw", caption: "Look 02 — Drop 001", piece: "alien-tech-shirt", tall: true },
-  { kind: "img", src: "/images/objects/vanta_pants_closeup.webp", w: "26vw", caption: "Detalle — denim lavado", piece: "vanta-pants" },
-  { kind: "img", src: "/images/objects/acid_shorts.webp", w: "30vw", caption: "Look 03", piece: "acid-shorts", tall: true },
-];
+// Built from the pieces marked "Apparel" in the content sheet: each piece gets its
+// main photo (tall) and, if it has one, a detail shot (short). A collection note
+// sits after the first piece to break the rhythm.
+const SLIDES: Slide[] = piecesIn("apparel")
+  .filter((p) => !p.hidden)
+  .flatMap((p, i): Slide[] => {
+    const look: Slide = {
+      kind: "img",
+      src: p.images[0],
+      w: ["34vw", "30vw", "36vw", "32vw"][i % 4],
+      caption: `Look ${String(i + 1).padStart(2, "0")} — ${p.title}`,
+      piece: p.id,
+      tall: true,
+    };
+    const detail: Slide[] = p.images[1]
+      ? [{ kind: "img", src: p.images[1], w: "22vw", caption: "Detalle", piece: p.id }]
+      : [];
+    return i === 0 ? [look, ...detail, { kind: "text" }] : [look, ...detail];
+  });
 
 function PieceTag({ id }: { id?: string }) {
   const p = id ? getPiece(id) : undefined;

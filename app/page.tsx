@@ -16,11 +16,11 @@ export default function Home() {
       <Manifesto />
       <Language />
       <Interlude
-        src="/images/objects/elephants_shirt_back.webp"
+        src="/images/objects/vanta_hoodie_closeup.webp"
         top="The body"
         bottom="as archive"
-        caption="Fig. 03.0 — Elephants shirt, espalda. Lavandina sobre algodón."
-        position="50% 40%"
+        caption="Fig. 03.0 — Sigil Hoodie. Bordado y lavandina sobre frisa."
+        position="50% 35%"
       />
       <Apparel />
       <Drops />

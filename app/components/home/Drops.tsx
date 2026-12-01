@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
 import { useState } from "react";
-import { drops, pieces, statusLabels } from "@/app/data/archive";
+import { drops, pieces, piecesIn, statusLabels } from "@/app/data/archive";
 import { Reveal, SectionHead, SplitLines, StatusDot } from "../ui";
 
 const dropStatus = { archived: "Archivado", live: "Disponible", upcoming: "Próximo" } as const;
@@ -17,10 +17,8 @@ export default function Drops() {
   const x = useSpring(mx, { stiffness: 180, damping: 24 });
   const y = useSpring(my, { stiffness: 180, damping: 24 });
 
-  // curated, not automatic: one per line of work, a single colour piece as counterpoint
-  const featured = ["elephants-shirt", "arab-print", "metal-elephants", "street-poster"]
-    .map((id) => pieces.find((p) => p.id === id))
-    .filter((p): p is (typeof pieces)[number] => Boolean(p));
+  // curated in the content sheet ("Drops destacados")
+  const featured = piecesIn("featured").filter((p) => !p.hidden);
 
   return (
     <section id="drops" data-section="04 — Drops / Archive" className="relative bg-ink px-[var(--gutter)] pb-40 pt-10">
@@ -110,7 +108,7 @@ export default function Drops() {
           Archive completo ({pieces.length}) →
         </Link>
       </div>
-      <div className="mt-4 grid grid-cols-2 gap-x-[var(--gutter)] gap-y-10 border-t border-smoke pt-4 md:grid-cols-4">
+      <div className={`mt-4 grid grid-cols-2 gap-x-[var(--gutter)] gap-y-10 border-t border-smoke pt-4 ${featured.length === 3 ? "md:grid-cols-3" : "md:grid-cols-4"}`}>
         {featured.map((p, i) => (
           <Reveal key={p.id} delay={(i % 4) * 0.06}>
             <Link href={`/archive/${p.id}`} className="group block">

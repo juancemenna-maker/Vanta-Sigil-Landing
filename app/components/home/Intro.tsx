@@ -5,12 +5,12 @@ import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } fr
 import { useCallback, useEffect, useRef, useState } from "react";
 import { RegMarks } from "../ui";
 import { getLenis } from "@/app/lib/scroll";
+import { piecesIn } from "@/app/data/archive";
 
-const FRAMES = [
-  { src: "/images/objects/vantahoodie.webp", cap: "Drop 002 — Concrete", pos: "50% 30%" },
-  { src: "/images/objects/drop001_alientech_shirt.webp", cap: "Drop 001 — Alien Tech", pos: "50% 25%" },
-  { src: "/images/objects/elephants_shirt_back.webp", cap: "VS—AP—002 — Elephants", pos: "50% 35%" },
-];
+// Pieces marked "Portada" in the content sheet
+const FRAMES = piecesIn("hero")
+  .filter((p) => !p.hidden)
+  .map((p) => ({ src: p.images[0], cap: `${p.code} — ${p.title}`, pos: p.heroPos ?? "50% 40%" }));
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const TITLE = "VANTA SIGIL".split("");
