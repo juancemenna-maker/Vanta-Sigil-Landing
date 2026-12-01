@@ -10,7 +10,13 @@ import { piecesIn } from "@/app/data/archive";
 // Pieces marked "Portada" in the content sheet
 const FRAMES = piecesIn("hero")
   .filter((p) => !p.hidden)
-  .map((p) => ({ src: p.images[0], cap: `${p.code} — ${p.title}`, pos: p.heroPos ?? "50% 40%" }));
+  .sort((a, b) => (a.heroOrder ?? 99) - (b.heroOrder ?? 99))
+  .map((p) => ({
+    src: p.images[0],
+    cap: `${p.code} — ${p.title}`,
+    pos: p.heroPos ?? "50% 40%",
+    brightness: p.heroBrightness ?? 0.62,
+  }));
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const TITLE = "VANTA SIGIL".split("");
@@ -153,7 +159,10 @@ export default function Intro() {
                   preload={frame === 0}
                   sizes="100vw"
                   className="object-cover"
-                  style={{ objectPosition: FRAMES[frame].pos, filter: "grayscale(0.35) contrast(1.08) brightness(0.62)" }}
+                  style={{
+                    objectPosition: FRAMES[frame].pos,
+                    filter: `grayscale(0.35) contrast(1.08) brightness(${FRAMES[frame].brightness})`,
+                  }}
                 />
               </motion.div>
             </motion.div>

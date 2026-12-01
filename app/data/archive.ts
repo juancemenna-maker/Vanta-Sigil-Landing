@@ -43,6 +43,8 @@ export interface Piece {
   show?: Placement[];
   hidden?: boolean; // "No mostrar": kept here for the record, never rendered
   heroPos?: string; // object-position for the full-screen intro
+  heroOrder?: number; // order in the intro rotation (1 = first frame)
+  heroBrightness?: number; // photos are dimmed for the title; artwork needs less
 }
 
 const o = (f: string) => `/images/objects/${f}`;
@@ -66,6 +68,7 @@ const allPieces: Piece[] = [
     note: "Intervención manual. Cada trazo es irrepetible.",
     show: ["hero", "apparel"],
     heroPos: "50% 25%",
+    heroOrder: 3,
   },
   {
     id: "buzo-sakyant-centiped",
@@ -80,8 +83,7 @@ const allPieces: Piece[] = [
       o("buzo_sakyant_centiped_detalle1.webp"),
       o("buzo_sakyant_centiped_detalle2.webp"),
     ],
-    show: ["hero", "apparel"],
-    heroPos: "50% 30%",
+    show: ["apparel"],
   },
   {
     id: "gorra-vanished-mantras",
@@ -98,6 +100,7 @@ const allPieces: Piece[] = [
     ],
     show: ["hero", "apparel"],
     heroPos: "50% 55%",
+    heroOrder: 2,
   },
   {
     id: "vanta-hoodie",
@@ -165,7 +168,10 @@ const allPieces: Piece[] = [
     price: ars(PRINT),
     status: "available",
     images: [o("black_grey_arabprint.webp")],
-    show: ["featured"],
+    show: ["hero", "featured"],
+    heroPos: "50% 50%",
+    heroOrder: 1,
+    heroBrightness: 0.85,
   },
   {
     id: "metal-elephants",
