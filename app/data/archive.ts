@@ -359,6 +359,18 @@ const allPieces: Piece[] = [
   },
 ];
 
+// Intro media that is not a piece: process footage. `order` places it among the
+// pieces marked "Portada" (their heroOrder).
+export const heroVideos = [
+  {
+    mp4: "/video/proceso_pintura.mp4",
+    webm: "/video/proceso_pintura.webm",
+    poster: "/video/proceso_pintura_poster.jpg",
+    cap: "Proceso — pintura para tela, aplicador punta aguja",
+    order: 3,
+  },
+];
+
 /** Everything the site lists. Pieces marked "No mostrar" never render. */
 export const pieces = allPieces.filter((p) => !p.hidden);
 export const piecesIn = (place: Placement) => allPieces.filter((p) => p.show?.includes(place));

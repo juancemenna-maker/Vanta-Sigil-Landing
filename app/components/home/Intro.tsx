@@ -5,18 +5,60 @@ import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } fr
 import { useCallback, useEffect, useRef, useState } from "react";
 import { RegMarks } from "../ui";
 import { getLenis } from "@/app/lib/scroll";
-import { piecesIn } from "@/app/data/archive";
+import { heroVideos, piecesIn } from "@/app/data/archive";
 
 // Pieces marked "Portada" in the content sheet
-const FRAMES = piecesIn("hero")
-  .filter((p) => !p.hidden)
-  .sort((a, b) => (a.heroOrder ?? 99) - (b.heroOrder ?? 99))
-  .map((p) => ({
-    src: p.images[0],
-    cap: `${p.code} — ${p.title}`,
-    pos: p.heroPos ?? "50% 40%",
-    brightness: p.heroBrightness ?? 0.62,
-  }));
+type Frame = {
+  src: string; // image, or the poster of a video
+  cap: string;
+  pos: string;
+  brightness: number;
+  order: number;
+  video?: { mp4: string; webm: string };
+};
+
+const FRAMES: Frame[] = [
+  ...piecesIn("hero")
+    .filter((p) => !p.hidden)
+    .map((p) => ({
+      src: p.images[0],
+      cap: `${p.code} — ${p.title}`,
+      pos: p.heroPos ?? "50% 40%",
+      brightness: p.heroBrightness ?? 0.62,
+      order: p.heroOrder ?? 99,
+    })),
+  ...heroVideos.map((v) => ({
+    src: v.poster,
+    cap: v.cap,
+    pos: "50% 50%",
+    brightness: 0.8,
+    order: v.order,
+    video: { mp4: v.mp4, webm: v.webm },
+  })),
+].sort((a, b) => a.order - b.order);
+
+/** Process footage is small (phone video): sharp vertical panel in the centre,
+ *  the same shot blurred behind it, so it never gets upscaled into mush. */
+function VideoFrame({ f, play }: { f: Frame; play: boolean }) {
+  return (
+    <>
+      <Image src={f.src} alt="" fill sizes="100vw" className="scale-110 object-cover" style={{ filter: "blur(40px) brightness(0.4) grayscale(0.4)" }} />
+      <video
+        className="absolute left-1/2 top-0 h-full w-auto max-w-none -translate-x-1/2 object-cover"
+        style={{ filter: `grayscale(0.2) contrast(1.05) brightness(${f.brightness})` }}
+        poster={f.src}
+        autoPlay={play}
+        muted
+        loop
+        playsInline
+        aria-label={f.cap}
+      >
+        <source src={f.video!.webm} type="video/webm" />
+        <source src={f.video!.mp4} type="video/mp4" />
+      </video>
+    </>
+  );
+}
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const TITLE = "VANTA SIGIL".split("");
@@ -152,18 +194,22 @@ export default function Intro() {
                 animate={{ scale: ready ? 1 : 1.14 }}
                 transition={{ duration: 9, ease: "linear" }}
               >
-                <Image
-                  src={FRAMES[frame].src}
-                  alt=""
-                  fill
-                  preload={frame === 0}
-                  sizes="100vw"
-                  className="object-cover"
-                  style={{
-                    objectPosition: FRAMES[frame].pos,
-                    filter: `grayscale(0.35) contrast(1.08) brightness(${FRAMES[frame].brightness})`,
-                  }}
-                />
+                {FRAMES[frame].video ? (
+                  <VideoFrame f={FRAMES[frame]} play={!reduce} />
+                ) : (
+                  <Image
+                    src={FRAMES[frame].src}
+                    alt=""
+                    fill
+                    preload={frame === 0}
+                    sizes="100vw"
+                    className="object-cover"
+                    style={{
+                      objectPosition: FRAMES[frame].pos,
+                      filter: `grayscale(0.35) contrast(1.08) brightness(${FRAMES[frame].brightness})`,
+                    }}
+                  />
+                )}
               </motion.div>
             </motion.div>
           </AnimatePresence>
