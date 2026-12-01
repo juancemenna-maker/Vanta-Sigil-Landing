@@ -95,7 +95,7 @@ export default function ArchiveView({ initial }: { initial: Filter }) {
                       className={`object-cover transition duration-1000 group-hover:scale-[1.04] ${p.status === "sold" ? "opacity-80" : ""}`}
                     />
                     {p.status === "sold" && (
-                      <span className="t-label absolute bottom-2 left-2 bg-ink/80 px-2 py-1 text-bone">Ida · 1 de 1</span>
+                      <span className="t-label absolute bottom-2 left-2 bg-ink/80 px-2 py-1 text-bone">Ida</span>
                     )}
                   </div>
                   <div className="mt-3 flex justify-between gap-2">
