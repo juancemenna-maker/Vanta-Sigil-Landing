@@ -46,18 +46,19 @@ export default function Interlude({
             className="object-cover"
             style={{ objectPosition: position, filter: "brightness(0.75) contrast(1.05)" }}
           />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,11,10,0.55)_0%,rgba(11,11,10,0)_45%)]" />
         </motion.div>
       </motion.div>
 
       <motion.p
         style={reduce ? undefined : { y: topY, opacity: txtOpacity }}
-        className="t-display absolute inset-x-0 top-[12vh] text-center text-[13vw] text-bone mix-blend-difference"
+        className="t-display absolute inset-x-0 top-[12vh] text-center text-[13vw] text-bone [text-shadow:0_0_40px_rgba(11,11,10,0.55)]"
       >
         {top}
       </motion.p>
       <motion.p
         style={reduce ? undefined : { y: botY, opacity: txtOpacity }}
-        className="t-display absolute inset-x-0 top-[calc(12vh+11.5vw)] text-center text-[13vw] text-bone mix-blend-difference"
+        className="t-display absolute inset-x-0 top-[calc(12vh+11.5vw)] text-center text-[13vw] text-bone [text-shadow:0_0_40px_rgba(11,11,10,0.55)]"
       >
         {bottom}
       </motion.p>

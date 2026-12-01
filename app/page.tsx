@@ -16,11 +16,11 @@ export default function Home() {
       <Manifesto />
       <Language />
       <Interlude
-        src="/images/objects/vanta_hoodie_closeup.webp"
+        src="/images/objects/chakras_espalda.webp"
         top="The body"
         bottom="as archive"
-        caption="Fig. 03.0 — Sigil Hoodie. Bordado y lavandina sobre frisa."
-        position="50% 35%"
+        caption="Fig. 03.0 — Chakras. Tatuaje sobre columna."
+        position="50% 12%"
       />
       <Apparel />
       <Drops />

@@ -93,13 +93,13 @@ export default function Apparel() {
                   <p className="t-label text-ash">Collection note</p>
                   <div>
                     <p className="t-wide text-[2.4vw] leading-[1.05]">
-                      Lavandina
+                      Del trazo
                       <br />
-                      sobre negro.
+                      a la tela.
                     </p>
                     <p className="t-body mt-6 text-[13px]">
-                      El blanqueado quema el color hasta dejar la estructura. Lo que queda es un sigilo que no se puede
-                      planear del todo — la mitad la decide la tela.
+                      Los sigilos nacen como escritura automática sobre un canvas digital en blanco. Después se
+                      trasladan a la prenda y se bordan, uno por uno.
                     </p>
                   </div>
                   <p className="t-label text-ash">•●•</p>
