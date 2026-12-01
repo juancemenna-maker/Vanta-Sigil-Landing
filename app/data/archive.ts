@@ -359,15 +359,21 @@ const allPieces: Piece[] = [
   },
 ];
 
-// Intro media that is not a piece: process footage. `order` places it among the
-// pieces marked "Portada" (their heroOrder).
-export const heroVideos = [
+// Intro media that is not a piece (people wearing the work, process footage).
+// `order` places it among the pieces marked "Portada" (their heroOrder).
+// For a video, set `video: { mp4, webm }` and use its poster as `src`.
+export const heroExtras: {
+  src: string;
+  cap: string;
+  order: number;
+  pos?: string;
+  video?: { mp4: string; webm: string };
+}[] = [
   {
-    mp4: "/video/proceso_pintura.mp4",
-    webm: "/video/proceso_pintura.webm",
-    poster: "/video/proceso_pintura_poster.jpg",
-    cap: "Proceso — pintura para tela, aplicador punta aguja",
+    src: o("gorras_compradores.webp"),
+    cap: "Gorras intervenidas, en uso",
     order: 3,
+    pos: "50% 22%",
   },
 ];
 

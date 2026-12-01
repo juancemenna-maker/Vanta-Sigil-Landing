@@ -5,7 +5,7 @@ import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } fr
 import { useCallback, useEffect, useRef, useState } from "react";
 import { RegMarks } from "../ui";
 import { getLenis } from "@/app/lib/scroll";
-import { heroVideos, piecesIn } from "@/app/data/archive";
+import { heroExtras, piecesIn } from "@/app/data/archive";
 
 // Pieces marked "Portada" in the content sheet
 type Frame = {
@@ -27,13 +27,13 @@ const FRAMES: Frame[] = [
       brightness: p.heroBrightness ?? 0.62,
       order: p.heroOrder ?? 99,
     })),
-  ...heroVideos.map((v) => ({
-    src: v.poster,
-    cap: v.cap,
-    pos: "50% 50%",
-    brightness: 0.8,
-    order: v.order,
-    video: { mp4: v.mp4, webm: v.webm },
+  ...heroExtras.map((x) => ({
+    src: x.src,
+    cap: x.cap,
+    pos: x.pos ?? "50% 50%",
+    brightness: x.video ? 0.8 : 0.7,
+    order: x.order,
+    video: x.video,
   })),
 ].sort((a, b) => a.order - b.order);
 
