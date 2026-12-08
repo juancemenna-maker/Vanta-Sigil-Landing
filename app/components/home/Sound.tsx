@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { transmissions } from "@/app/data/archive";
 import { Reveal, SectionHead } from "../ui";
@@ -8,14 +9,20 @@ import { Reveal, SectionHead } from "../ui";
 export default function Sound() {
   const [active, setActive] = useState<number | null>(null);
   return (
-    <section id="sound" data-section="06 — Sound" className="bg-ink px-[var(--gutter)] pb-20 pt-56">
-      <SectionHead n="06" label="Sound" aside="Tekno / Darkpsy / Industrial" />
+    <section id="sound" data-section="07 — Sound" className="bg-ink px-[var(--gutter)] pb-20 pt-56">
+      <SectionHead n="07" label="Sound" aside="Tekno / Darkpsy / Industrial" />
       <div className="mt-24 grid grid-cols-12 gap-y-12">
         <Reveal className="col-span-12 md:col-span-4">
           <p className="t-wide text-[clamp(26px,3vw,44px)] leading-[1.05]">Transmissions</p>
           <p className="t-body mt-6">
             El universo también suena. Sets, sesiones y frecuencias que acompañan el proceso de dibujo y cada drop.
           </p>
+          <figure className="group mt-10 w-2/3 md:w-3/4">
+            <div className="relative aspect-[9/16] overflow-hidden">
+              <Image src="/images/objects/gorra_pista.webp" alt="Gorra intervenida en una fiesta" fill sizes="(min-width:768px) 22vw, 60vw" className="mono-img object-cover" />
+            </div>
+            <figcaption className="t-label mt-2 text-ash">En la pista — gorra intervenida</figcaption>
+          </figure>
         </Reveal>
         <ul className="col-span-12 md:col-span-7 md:col-start-6">
           {transmissions.map((t, i) => (

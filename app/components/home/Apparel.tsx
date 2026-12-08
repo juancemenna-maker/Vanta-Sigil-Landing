@@ -29,7 +29,9 @@ const SLIDES: Slide[] = piecesIn("apparel")
       ? [{ kind: "img", src: p.images[1], w: "22vw", caption: "Detalle", piece: p.id }]
       : [];
     return i === 0 ? [look, ...detail, { kind: "text" }] : [look, ...detail];
-  });
+  })
+  // closing frame: the recap post of the latest pieces
+  .concat([{ kind: "img", src: "/images/objects/recap_gorras_2026.webp", w: "30vw", caption: "Recap — últimas piezas 2026", tall: true }]);
 
 function PieceTag({ id }: { id?: string }) {
   const p = id ? getPiece(id) : undefined;
@@ -106,7 +108,7 @@ export default function Apparel() {
                 </div>
               ) : (
                 <figure key={i} className="shrink-0" style={{ width: s.w }}>
-                  <Link href={s.piece ? `/archive/${s.piece}` : "#"} className="group relative block overflow-hidden" style={{ height: s.tall ? "76vh" : "52vh" }}>
+                  <Link href={s.piece ? `/archive/${s.piece}` : "/archive?cat=apparel"} className="group relative block overflow-hidden" style={{ height: s.tall ? "76vh" : "52vh" }}>
                     <Image src={s.src} alt={s.caption} fill sizes="40vw" className="object-cover transition duration-[1.4s] ease-[var(--ease-out)] group-hover:scale-[1.04]" style={{ objectPosition: s.pos }} />
                     <span className="t-label absolute left-3 top-3 text-bone mix-blend-difference">{String(i + 1).padStart(2, "0")}</span>
                   </Link>
@@ -135,7 +137,7 @@ export default function Apparel() {
       <section className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto bg-ink px-[var(--gutter)] pb-24 pt-14 md:hidden">
         {SLIDES.filter((s): s is Extract<Slide, { kind: "img" }> => s.kind === "img").map((s, i) => (
           <figure key={i} className="w-[78vw] shrink-0 snap-start">
-            <Link href={s.piece ? `/archive/${s.piece}` : "#"} className="relative block aspect-[3/4] overflow-hidden">
+            <Link href={s.piece ? `/archive/${s.piece}` : "/archive?cat=apparel"} className="relative block aspect-[3/4] overflow-hidden">
               <Image src={s.src} alt={s.caption} fill sizes="80vw" className="object-cover" />
             </Link>
             <figcaption className="t-label mt-2 text-ash">{s.caption}</figcaption>

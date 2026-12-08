@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  images: {
+    // sources live in /public as WebP; browsers that support it get AVIF
+    formats: ["image/avif", "image/webp"],
+  },
 };
 
 export default nextConfig;

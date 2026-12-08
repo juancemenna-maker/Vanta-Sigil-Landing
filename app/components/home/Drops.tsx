@@ -21,8 +21,8 @@ export default function Drops() {
   const featured = piecesIn("featured").filter((p) => !p.hidden);
 
   return (
-    <section id="drops" data-section="04 — Drops / Archive" className="relative bg-ink px-[var(--gutter)] pb-40 pt-10">
-      <SectionHead n="04" label="Drops / Archive" aside={`${drops.length} releases — ${pieces.length} piezas`} />
+    <section id="drops" data-section="05 — Drops / Archive" className="relative bg-ink px-[var(--gutter)] pb-40 pt-10">
+      <SectionHead n="05" label="Drops / Archive" aside={`${drops.length} releases — ${pieces.length} piezas`} />
 
       <div className="mt-16 grid grid-cols-12 items-end gap-y-8 md:mt-24">
         <h2 className="t-display col-span-12 text-[19vw] md:col-span-7 md:text-[11vw]">

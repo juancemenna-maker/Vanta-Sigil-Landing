@@ -101,7 +101,7 @@ const allPieces: Piece[] = [
     ],
     show: ["hero", "apparel"],
     heroPos: "50% 55%",
-    heroOrder: 2,
+    heroOrder: 3,
   },
   {
     id: "vanta-hoodie",
@@ -370,10 +370,58 @@ export const heroExtras: {
   video?: { mp4: string; webm: string };
 }[] = [
   {
+    src: o("gorra_arena_calle.webp"),
+    cap: "Gorra intervenida, en la calle",
+    order: 2,
+    pos: "50% 30%",
+  },
+  {
     src: o("gorras_compradores.webp"),
     cap: "Gorras intervenidas, en uso",
-    order: 3,
+    order: 4,
     pos: "50% 22%",
+  },
+];
+
+// ── PROCESOS ──────────────────────────────────────────────
+export interface ProcessStep {
+  stage: string;
+  title: string;
+  text: string;
+  image?: string;
+  video?: { mp4: string; webm: string };
+  poster?: string;
+}
+
+const v = (name: string) => ({
+  video: { mp4: `/video/${name}.mp4`, webm: `/video/${name}.webm` },
+  poster: `/video/${name}_poster.jpg`,
+});
+
+export const processSteps: ProcessStep[] = [
+  {
+    stage: "Diseño",
+    title: "Escritura sobre el cuerpo",
+    text: "El diseño se dibuja sobre la forma de la pierna antes de tocar la piel.",
+    image: "/images/process/diseno_pierna.webp",
+  },
+  {
+    stage: "Piel",
+    title: "Trazado",
+    text: "La línea se adapta a la anatomía. Ningún diseño se repite.",
+    ...v("tatuaje_trazado"),
+  },
+  {
+    stage: "Tela",
+    title: "Buzo Sakyant Centiped",
+    text: "Pintura para tela negra, aplicador punta aguja. Trazo por trazo, a mano.",
+    ...v("pintura_buzo_mano"),
+  },
+  {
+    stage: "Entrega",
+    title: "Sellada, una por una",
+    text: "Cada pieza sale embolsada a mano, lista para su dueño.",
+    image: "/images/process/entrega_bolsa.webp",
   },
 ];
 
@@ -470,6 +518,9 @@ export const getDrop = (slug: string) => drops.find((d) => d.slug === slug);
 const w = (f: string) => `/images/works/${f}`;
 
 export const tattoos = [
+  { src: w("linework_pierna.webp"), title: "Linework", zone: "Gemelo" },
+  { src: w("mariposa_gemelo.webp"), title: "Mariposa", zone: "Gemelo" },
+  { src: w("character_tobillo.webp"), title: "Character", zone: "Tobillo" },
   { src: w("chakras.webp"), title: "Chakras", zone: "Columna" },
   { src: w("spiral.webp"), title: "Spiral", zone: "Espalda" },
   { src: w("alacran.webp"), title: "Alacrán", zone: "Costillas" },

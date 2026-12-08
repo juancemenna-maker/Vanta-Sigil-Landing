@@ -105,8 +105,8 @@ export default function Tattoo() {
   const b = tattoos.filter((_, i) => i % 2 === 1);
 
   return (
-    <section id="tattoo" data-section="05 — Tattoo" className="relative bg-ink px-[var(--gutter)] pt-10">
-      <SectionHead n="05" label="Tattoo" aside="Por turno — Buenos Aires / residencias" />
+    <section id="tattoo" data-section="06 — Tattoo" className="relative bg-ink px-[var(--gutter)] pt-10">
+      <SectionHead n="06" label="Tattoo" aside="Por turno — Buenos Aires / residencias" />
 
       <div ref={ref} className="mt-16 grid grid-cols-12 gap-x-[var(--gutter)] md:mt-24">
         {/* sticky narrative column */}

@@ -66,7 +66,7 @@ export default function Language() {
         {/* C — tall sigil studies, small, offset */}
         <motion.figure style={{ y: mid }} className="relative col-span-5 col-start-1 mt-24 md:col-span-2 md:col-start-2 md:mt-10">
           <Curtain className="relative aspect-[2/3] w-full overflow-hidden">
-            <Image src={o("sheet2.webp")} alt="Estudios de sigilos" fill sizes="20vw" className="ink-invert object-cover" />
+            <Image src={o("sigil_sheet_vertical.webp")} alt="Lámina de sigilos" fill sizes="20vw" className="ink-invert object-cover" />
           </Curtain>
           <figcaption className="t-label mt-2 text-ash">Fig. 02.3</figcaption>
         </motion.figure>

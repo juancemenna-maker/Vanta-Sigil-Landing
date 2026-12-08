@@ -12,9 +12,10 @@ const INDEX = [
   { n: "01", label: "Intro", id: "intro", img: "/images/objects/vantahoodie.webp" },
   { n: "02", label: "Visual Language", id: "language", img: "/images/objects/varios_wantodo.webp" },
   { n: "03", label: "Apparel", id: "apparel", img: "/images/objects/vanta_full_concept.webp" },
-  { n: "04", label: "Drops / Archive", id: "drops", img: "/images/objects/metal_elephants.webp" },
-  { n: "05", label: "Tattoo", id: "tattoo", img: "/images/objects/fullback.webp" },
-  { n: "06", label: "Sound", id: "sound", img: "/images/objects/vanta_photo_studio_staff.webp" },
+  { n: "04", label: "Procesos", id: "process", img: "/images/process/diseno_pierna.webp" },
+  { n: "05", label: "Drops / Archive", id: "drops", img: "/images/objects/metal_elephants.webp" },
+  { n: "06", label: "Tattoo", id: "tattoo", img: "/images/works/linework_pierna.webp" },
+  { n: "07", label: "Sound", id: "sound", img: "/images/objects/gorra_pista.webp" },
 ];
 
 export default function Nav() {
