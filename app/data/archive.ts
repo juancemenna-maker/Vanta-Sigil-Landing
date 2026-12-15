@@ -55,6 +55,27 @@ const PRINT = 40000;
 const allPieces: Piece[] = [
   // ── APPAREL ─────────────────────────────────────────────
   {
+    id: "solar-bleach",
+    code: "VS—AP—008",
+    title: "Solar Bleach",
+    category: "apparel",
+    year: "2026",
+    edition: "1/1",
+    medium: "Lavandina sobre gorra Adidas Originals vintage. Pincel fino y desteñido rústico.",
+    price: ars(55000),
+    status: "available",
+    images: [
+      o("solar_bleach.webp"),
+      o("solar_bleach_macro.webp"),
+      o("solar_bleach_noche.webp"),
+      o("solar_bleach_sol.webp"),
+      o("solar_bleach_arriba.webp"),
+    ],
+    show: ["hero", "apparel", "featured"],
+    heroPos: "50% 62%",
+    heroOrder: 1,
+  },
+  {
     id: "alien-tech-shirt",
     code: "VS—AP—001",
     title: "Alien Tech Shirt",
@@ -66,9 +87,7 @@ const allPieces: Piece[] = [
     status: "upcoming",
     images: [o("drop001_alientech_shirt.webp")],
     note: "Los sigilos nacieron como escritura automática sobre un canvas digital en blanco. Después se trasladaron a la tela y se bordaron: así quedó diseñada la prenda.",
-    show: ["hero", "apparel"],
-    heroPos: "50% 25%",
-    heroOrder: 1,
+    show: ["apparel"],
   },
   {
     id: "buzo-sakyant-centiped",
