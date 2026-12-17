@@ -31,7 +31,7 @@ const FRAMES: Frame[] = [
     src: x.src,
     cap: x.cap,
     pos: x.pos ?? "50% 50%",
-    brightness: x.video ? 0.8 : 0.7,
+    brightness: x.brightness ?? (x.video ? 0.8 : 0.7),
     order: x.order,
     video: x.video,
   })),

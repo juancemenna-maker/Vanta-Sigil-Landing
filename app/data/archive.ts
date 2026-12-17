@@ -74,9 +74,7 @@ const allPieces: Piece[] = [
       o("solar_bleach_sol.webp"),
       o("solar_bleach_arriba.webp"),
     ],
-    show: ["hero", "apparel", "featured"],
-    heroPos: "50% 4%",
-    heroBrightness: 0.82,
+    show: ["apparel", "featured"],
     heroOrder: 1,
   },
   {
@@ -122,9 +120,7 @@ const allPieces: Piece[] = [
       o("gorra_vanished_mantras_detalle1.webp"),
       o("gorra_vanished_mantras_detalle2.webp"),
     ],
-    show: ["hero", "apparel"],
-    heroPos: "50% 55%",
-    heroOrder: 3,
+    show: ["apparel"],
   },
   {
     id: "vanta-hoodie",
@@ -390,20 +386,30 @@ export const heroExtras: {
   cap: string;
   order: number;
   pos?: string;
+  brightness?: number;
   video?: { mp4: string; webm: string };
 }[] = [
   {
-    src: o("gorra_arena_calle.webp"),
-    cap: "Gorra intervenida, en la calle",
-    order: 2,
-    pos: "50% 30%",
+    src: o("solar_bleach.webp"),
+    cap: "VS—AP—008 — Solar Bleach",
+    order: 1,
+    pos: "50% 62%",
+    brightness: 0.85,
   },
   {
     src: o("gorras_compradores.webp"),
     cap: "Gorras intervenidas, en uso",
-    order: 4,
+    order: 2,
     pos: "50% 22%",
   },
+  {
+    src: o("solar_bleach_retrato.webp"),
+    cap: "VS—AP—008 — Solar Bleach",
+    order: 3,
+    pos: "50% 18%",
+    brightness: 0.82,
+  },
+  // 4: Vanta Sigil logo — pending file
 ];
 
 // ── PROCESOS ──────────────────────────────────────────────
