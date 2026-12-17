@@ -64,15 +64,19 @@ const allPieces: Piece[] = [
     medium: "Lavandina sobre gorra Adidas Originals vintage. Pincel fino y desteñido rústico.",
     price: ars(55000),
     status: "available",
+    // first = campaign look (intro + Apparel carousel), second = product shot
     images: [
+      o("solar_bleach_look.webp"),
       o("solar_bleach.webp"),
+      o("solar_bleach_retrato.webp"),
       o("solar_bleach_macro.webp"),
       o("solar_bleach_noche.webp"),
       o("solar_bleach_sol.webp"),
       o("solar_bleach_arriba.webp"),
     ],
     show: ["hero", "apparel", "featured"],
-    heroPos: "50% 62%",
+    heroPos: "50% 4%",
+    heroBrightness: 0.82,
     heroOrder: 1,
   },
   {
