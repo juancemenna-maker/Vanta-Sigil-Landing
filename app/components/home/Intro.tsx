@@ -14,6 +14,7 @@ type Frame = {
   pos: string;
   brightness: number;
   order: number;
+  contain?: boolean;
   video?: { mp4: string; webm: string };
 };
 
@@ -33,6 +34,7 @@ const FRAMES: Frame[] = [
     pos: x.pos ?? "50% 50%",
     brightness: x.brightness ?? (x.video ? 0.8 : 0.7),
     order: x.order,
+    contain: x.contain,
     video: x.video,
   })),
 ].sort((a, b) => a.order - b.order);
@@ -196,6 +198,11 @@ export default function Intro() {
               >
                 {FRAMES[frame].video ? (
                   <VideoFrame f={FRAMES[frame]} play={!reduce} />
+                ) : FRAMES[frame].contain ? (
+                  // logo frame: whole mark on black, above the title, never cropped
+                  <div className="absolute inset-x-[var(--gutter)] bottom-[24vh] top-[34vh] md:inset-x-[18vw] md:bottom-[34vh] md:top-[12vh]">
+                    <Image src={FRAMES[frame].src} alt="Sigilo Vanta Sigil" fill sizes="(min-width:768px) 64vw, 92vw" className="object-contain" />
+                  </div>
                 ) : (
                   <Image
                     src={FRAMES[frame].src}

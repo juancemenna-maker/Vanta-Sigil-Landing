@@ -65,9 +65,12 @@ export default function Nav() {
     <>
       <header className="fixed inset-x-0 top-0 z-50 mix-blend-difference text-bone">
         <div className="flex items-start justify-between px-[var(--gutter)] pt-4 md:pt-5">
-          <Link href="/" className="group flex flex-col gap-1" aria-label="VANTA SIGIL — inicio">
-            <span className="t-wide text-[13px] tracking-[0.18em]">Vanta Sigil</span>
-            <span className="t-label text-ash transition group-hover:text-bone">•●•</span>
+          <Link href="/" className="group flex items-start gap-3" aria-label="VANTA SIGIL — inicio">
+            <Image src="/images/brand/sigil_mark_small.png" alt="" width={40} height={30} className="mt-[1px] h-[30px] w-auto transition duration-500 group-hover:rotate-[8deg]" />
+            <span className="flex flex-col gap-1">
+              <span className="t-wide text-[13px] tracking-[0.18em]">Vanta Sigil</span>
+              <span className="t-label text-ash transition group-hover:text-bone">•●•</span>
+            </span>
           </Link>
 
           <div className="absolute left-1/2 top-5 hidden -translate-x-1/2 md:block">

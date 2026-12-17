@@ -387,6 +387,7 @@ export const heroExtras: {
   order: number;
   pos?: string;
   brightness?: number;
+  contain?: boolean; // show the whole image (a logo), never cropped
   video?: { mp4: string; webm: string };
 }[] = [
   {
@@ -409,7 +410,13 @@ export const heroExtras: {
     pos: "50% 18%",
     brightness: 0.82,
   },
-  // 4: Vanta Sigil logo — pending file
+  {
+    src: "/images/brand/sigil_metal.webp",
+    cap: "Vanta Sigil — sigil",
+    order: 4,
+    brightness: 1,
+    contain: true,
+  },
 ];
 
 // ── PROCESOS ──────────────────────────────────────────────
