@@ -95,13 +95,10 @@ export default function Nav() {
             </Link>
             <button
               onClick={() => setOpen(true)}
-              className="t-label flex items-center gap-2"
+              className="t-label link-line"
               aria-expanded={open}
               aria-controls="site-index"
             >
-              <span className="relative inline-block h-[11px] w-[11px]">
-                <span className="reg !relative block !opacity-100" />
-              </span>
               Index
             </button>
           </div>

@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
-import { RegMarks } from "@/app/components/ui";
 
 export default function PieceGallery({ images, title }: { images: string[]; title: string }) {
   const [i, setI] = useState(0);
@@ -23,7 +22,6 @@ export default function PieceGallery({ images, title }: { images: string[]; titl
             <Image src={images[i]} alt={title} fill preload sizes="(min-width:768px) 58vw, 100vw" className="object-contain" />
           </motion.div>
         </AnimatePresence>
-        <RegMarks inset={12} />
       </button>
       {images.length > 1 && (
         <div className="mt-3 flex gap-3">

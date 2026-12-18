@@ -81,12 +81,6 @@ html.lenis, html.lenis body { height: auto; }
   max-width: 38ch;
 }
 
-/* Registration mark: the "+" used as a structural element */
-.reg::before, .reg::after { content: ""; position: absolute; background: currentColor; }
-.reg { position: absolute; width: 11px; height: 11px; color: var(--bone); opacity: 0.6; }
-.reg::before { left: 5px; top: 0; width: 1px; height: 11px; }
-.reg::after { top: 5px; left: 0; height: 1px; width: 11px; }
-
 /* Film grain — very subtle, static (no animated noise) */
 .grain::after {
   content: "";

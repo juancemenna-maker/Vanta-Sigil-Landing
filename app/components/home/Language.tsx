@@ -92,7 +92,6 @@ export default function Language() {
       <div className="mt-40 grid grid-cols-12 gap-y-10">
         {[
           ["•●•", "La marca. Tres cuerpos, uno central. Lo que se ve y lo que lo sostiene."],
-          ["+", "La intersección. El punto exacto donde una intención se fija en una superficie."],
           ["Sigil", "Un deseo comprimido en forma. Dibujado sin pensar, leído después."],
         ].map(([k, v], i) => (
           <Reveal key={k} delay={i * 0.1} className="col-span-12 md:col-span-3 md:col-start-[auto] md:first:col-start-4">

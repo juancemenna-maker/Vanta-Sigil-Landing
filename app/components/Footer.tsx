@@ -41,7 +41,6 @@ export default function Footer() {
       <div className="flex justify-between py-4">
         <span className="t-label text-ash">•●•</span>
         <span className="t-label text-ash">© 2026 Vanta Sigil — Mockup v1</span>
-        <span className="t-label text-ash">+</span>
       </div>
     </footer>
   );

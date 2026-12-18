@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { statusLabels, WHATSAPP, type Drop, type DropTheme, type Piece } from "@/app/data/archive";
-import { Curtain, RegMarks, Reveal, SplitLines, StatusDot } from "@/app/components/ui";
+import { Curtain, Reveal, SplitLines, StatusDot } from "@/app/components/ui";
 
 // Each drop gets its own art direction inside the same system.
 const THEMES: Record<DropTheme, { bg: string; fg: string; muted: string; line: string; img: string; heroPos: string }> = {
@@ -93,7 +93,6 @@ export default function DropView({
             <div className="absolute inset-0" style={{ background: `linear-gradient(180deg, transparent 40%, ${t.bg} 100%)` }} />
           </motion.div>
         )}
-        <RegMarks inset="var(--gutter)" className="top-16 bottom-6" />
 
         {/* way back: always visible at the top of every drop */}
         <div className="absolute inset-x-[calc(var(--gutter)+22px)] top-[4.6rem] z-10 flex items-baseline justify-between md:top-24">

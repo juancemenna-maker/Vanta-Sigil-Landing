@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { RegMarks } from "../ui";
 import { getLenis } from "@/app/lib/scroll";
 import { heroExtras, piecesIn } from "@/app/data/archive";
 
@@ -223,7 +222,6 @@ export default function Intro() {
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,11,10,0.55)_0%,rgba(11,11,10,0)_30%,rgba(11,11,10,0)_55%,rgba(11,11,10,0.9)_100%)]" />
         </motion.div>
 
-        <RegMarks inset="calc(var(--gutter) + 0px)" className="top-16 bottom-14 md:top-20" />
 
         {/* top-left program line */}
         <motion.div

@@ -95,19 +95,6 @@ export function SplitLines({
   );
 }
 
-/** Four registration "+" marks framing a box. */
-export function RegMarks({ inset = 0, className = "" }: { inset?: number | string; className?: string }) {
-  const s = typeof inset === "number" ? `${inset}px` : inset;
-  return (
-    <div aria-hidden className={`pointer-events-none absolute inset-0 ${className}`}>
-      <span className="reg" style={{ left: s, top: s }} />
-      <span className="reg" style={{ right: s, top: s }} />
-      <span className="reg" style={{ left: s, bottom: s }} />
-      <span className="reg" style={{ right: s, bottom: s }} />
-    </div>
-  );
-}
-
 export function SectionHead({ n, label, aside }: { n: string; label: string; aside?: ReactNode }) {
   return (
     <div className="flex items-baseline justify-between border-t border-smoke pt-3">
