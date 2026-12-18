@@ -112,7 +112,7 @@ export default function Tattoo() {
         {/* sticky narrative column */}
         <div className="col-span-12 md:col-span-5">
           <div className="md:sticky md:top-28">
-            <h2 className="t-display text-[19vw] md:text-[10vw]">
+            <h2 className="t-display text-[9.5vw] md:text-[4.2vw]">
               <SplitLines lines={["Skin as", "surface"]} />
             </h2>
             <Reveal delay={0.15} className="mt-10 grid grid-cols-5 gap-4">

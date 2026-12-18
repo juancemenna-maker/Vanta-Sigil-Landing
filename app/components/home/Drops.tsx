@@ -25,7 +25,7 @@ export default function Drops() {
       <SectionHead n="05" label="Drops / Archive" aside={`${drops.length} releases — ${pieces.length} piezas`} />
 
       <div className="mt-16 grid grid-cols-12 items-end gap-y-8 md:mt-24">
-        <h2 className="t-display col-span-12 text-[19vw] md:col-span-7 md:text-[11vw]">
+        <h2 className="t-display col-span-12 text-[9.5vw] md:col-span-7 md:text-[5.5vw]">
           <SplitLines lines={["Drops"]} />
         </h2>
         <Reveal className="col-span-12 md:col-span-3 md:col-start-10">
@@ -59,7 +59,7 @@ export default function Drops() {
             className="group grid grid-cols-12 items-baseline gap-y-2 border-b border-smoke py-5 transition-colors md:py-6"
           >
             <span className="t-label col-span-2 text-ash md:col-span-1">{d.number}</span>
-            <span className="t-display col-span-10 text-[13vw] transition duration-500 group-hover:translate-x-3 md:col-span-5 md:text-[5.2vw]">
+            <span className="t-display col-span-10 text-[6.5vw] transition duration-500 group-hover:translate-x-3 md:col-span-5 md:text-[2.6vw]">
               {d.title}
             </span>
             <span className="t-label col-span-6 col-start-3 text-ash md:col-span-2 md:col-start-auto">{d.subtitle}</span>

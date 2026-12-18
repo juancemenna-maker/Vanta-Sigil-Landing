@@ -36,11 +36,11 @@ export default function Footer() {
       </div>
 
       <div className="relative mt-24 select-none" aria-hidden>
-        <p className="t-display whitespace-nowrap text-center text-[21.5vw] leading-[0.72] text-bone">Vanta Sigil</p>
+        <p className="t-display whitespace-nowrap text-center text-[7.4vw] leading-[0.9] text-bone">Vanta Sigil</p>
       </div>
       <div className="flex justify-between py-4">
         <span className="t-label text-ash">•●•</span>
-        <span className="t-label text-ash">© 2026 Vanta Sigil — Mockup v1</span>
+        <span className="t-label text-ash">© 2026 Vanta Sigil — Tipografía Akony por Vladimir Klenov</span>
       </div>
     </footer>
   );

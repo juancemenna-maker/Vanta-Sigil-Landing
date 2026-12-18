@@ -70,7 +70,7 @@ export default function Apparel() {
       <section id="apparel" data-section="03 — Apparel" className="bg-ink px-[var(--gutter)] pt-10">
         <SectionHead n="03" label="Apparel" aside="Wearable objects — 1/1" />
         <div className="mt-16 grid grid-cols-12 items-end gap-y-8 md:mt-24">
-          <h2 className="t-display col-span-12 text-[19vw] md:col-span-8 md:text-[11vw]">
+          <h2 className="t-display col-span-12 text-[8vw] md:col-span-8 md:text-[5.5vw]">
             <SplitLines lines={["Wearable", "Objects"]} />
           </h2>
           <Reveal className="col-span-12 md:col-span-3 md:col-start-10">
@@ -118,7 +118,7 @@ export default function Apparel() {
               )
             )}
             <Link href="/archive?cat=apparel" className="group flex h-[72vh] w-[22vw] shrink-0 flex-col items-start justify-end border-l border-smoke pl-6">
-              <span className="t-display text-[6vw] transition group-hover:translate-x-2">Archive →</span>
+              <span className="t-display text-[3vw] transition group-hover:translate-x-2">Archive →</span>
               <span className="t-label mt-3 text-ash">Todas las piezas, vendidas incluidas</span>
             </Link>
           </motion.div>

@@ -32,7 +32,7 @@ export default function ArchiveView({ initial }: { initial: Filter }) {
   return (
     <section data-section="Archive" className="min-h-screen bg-ink px-[var(--gutter)] pb-32 pt-32">
       <div className="grid grid-cols-12 items-end gap-y-6">
-        <h1 className="t-display col-span-12 text-[24vw] md:col-span-8 md:text-[15vw]">
+        <h1 className="t-display col-span-12 text-[11vw] md:col-span-8 md:text-[7vw]">
           <SplitLines lines={["Archive"]} animateOnMount />
         </h1>
         <p className="t-body col-span-12 md:col-span-3 md:col-start-10">

@@ -62,7 +62,8 @@ function VideoFrame({ f, play }: { f: Frame; play: boolean }) {
 }
 
 const ease = [0.22, 1, 0.36, 1] as const;
-const TITLE = "VANTA SIGIL".split("");
+// Akony is very wide: one line on desktop, VANTA / SIGIL stacked on phones
+const TITLE = ["VANTA", "SIGIL"];
 
 /** Ritual preloader: •●• assembles, counter, curtain lifts. Once per session. */
 function Loader({ onDone }: { onDone: () => void }) {
@@ -252,19 +253,23 @@ export default function Intro() {
         {/* giant title */}
         <motion.h1
           style={{ y: titleY }}
-          className="t-display absolute inset-x-0 bottom-[7vh] flex justify-center whitespace-nowrap text-[21.5vw] text-bone md:bottom-[4vh]"
+          className="t-display absolute inset-x-0 bottom-[8vh] flex flex-col items-center whitespace-nowrap text-[12.4vw] text-bone md:bottom-[5vh] md:flex-row md:justify-center md:gap-[0.4em] md:text-[7.4vw]"
           aria-label="Vanta Sigil"
         >
-          {TITLE.map((c, i) => (
-            <span key={i} className="inline-block overflow-hidden" aria-hidden>
-              <motion.span
-                className="inline-block"
-                initial={{ y: "102%" }}
-                animate={{ y: ready ? "0%" : "102%" }}
-                transition={{ duration: 1.5, delay: 0.1 + i * 0.045, ease }}
-              >
-                {c === " " ? " " : c}
-              </motion.span>
+          {TITLE.map((word, w) => (
+            <span key={word} className="flex" aria-hidden>
+              {word.split("").map((c, i) => (
+                <span key={i} className="inline-block overflow-hidden">
+                  <motion.span
+                    className="inline-block"
+                    initial={{ y: "102%" }}
+                    animate={{ y: ready ? "0%" : "102%" }}
+                    transition={{ duration: 1.5, delay: 0.1 + (w * 5 + i) * 0.05, ease }}
+                  >
+                    {c}
+                  </motion.span>
+                </span>
+              ))}
             </span>
           ))}
         </motion.h1>
