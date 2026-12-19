@@ -38,7 +38,7 @@ function Countdown({ at, line }: { at: string; line: string }) {
       {parts.map(([l, v]) => (
         <div key={l} className="pt-3">
           <span className="t-label opacity-60">{l}</span>
-          <span className="t-display block text-[7vw] tabular-nums md:text-[3.5vw]">{now === null ? "--" : String(v).padStart(2, "0")}</span>
+          <span className="t-display block text-[14vw] tabular-nums md:text-[7vw]">{now === null ? "--" : String(v).padStart(2, "0")}</span>
         </div>
       ))}
     </div>
@@ -109,7 +109,7 @@ export default function DropView({
             <p className="t-label mb-3" style={{ color: t.muted }}>
               Drop {drop.number} — {drop.subtitle} — {drop.date}
             </p>
-            <h1 className="t-display text-[11vw] md:text-[6.5vw]">
+            <h1 className="t-display text-[24vw] md:text-[16vw]">
               <SplitLines lines={[drop.title]} animateOnMount delay={0.2} />
             </h1>
           </div>
@@ -183,7 +183,7 @@ export default function DropView({
                 <Image src={p.images[0]} alt="" fill sizes="120px" className="object-cover" />
               </div>
               <span className="t-label col-span-4 md:col-span-2" style={{ color: t.muted }}>{p.code}</span>
-              <span className="t-wide col-span-5 text-[15px] transition group-hover:translate-x-2 md:col-span-5 md:text-[20px]">{p.title}</span>
+              <span className="t-display col-span-5 text-[8vw] transition group-hover:translate-x-2 md:col-span-5 md:text-[3.4vw]">{p.title}</span>
               <span className="t-label col-span-6 col-start-4 md:col-span-2 md:col-start-auto" style={{ color: t.muted }}>{p.edition}</span>
               <span className="t-label col-span-3 text-right md:col-span-2">{p.price ?? statusLabels[p.status]}</span>
             </Link>
@@ -198,14 +198,14 @@ export default function DropView({
             <span className="t-label" style={{ color: t.muted }}>
               Siguiente — Drop {next.number} · {String(position + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
             </span>
-            <span className="t-display mt-2 block text-[9vw] transition duration-700 group-hover:translate-x-4 md:text-[4.5vw]">{next.title} →</span>
+            <span className="t-display mt-2 block text-[18vw] transition duration-700 group-hover:translate-x-4 md:text-[9vw]">{next.title} →</span>
           </Link>
         ) : (
           <Link href="/archive" className="group col-span-12 block px-[var(--gutter)] pb-10 pt-6 md:col-span-8">
             <span className="t-label" style={{ color: t.muted }}>
               Último drop · {String(position).padStart(2, "0")} / {String(total).padStart(2, "0")} — Viste todos
             </span>
-            <span className="t-display mt-2 block text-[9vw] transition duration-700 group-hover:translate-x-4 md:text-[4.5vw]">Archive →</span>
+            <span className="t-display mt-2 block text-[18vw] transition duration-700 group-hover:translate-x-4 md:text-[9vw]">Archive →</span>
           </Link>
         )}
         <div className="col-span-12 flex flex-col justify-end gap-3 px-[var(--gutter)] pb-10 pt-6 md:col-span-4 md:items-end" style={{ borderLeft: `1px solid ${t.line}` }}>

@@ -142,7 +142,7 @@ export default function Nav() {
                       className="group flex w-full items-baseline gap-4 py-2 text-left md:gap-8"
                     >
                       <span className="t-label w-8 text-ash">{item.n}</span>
-                      <span className="t-display text-[6.5vw] transition duration-500 group-hover:translate-x-3 group-hover:text-bone md:text-[3.1vw] text-bone/70">
+                      <span className="t-display text-[13vw] transition duration-500 group-hover:translate-x-3 group-hover:text-bone md:text-[6.2vw] text-bone/70">
                         {item.label}
                       </span>
                     </button>

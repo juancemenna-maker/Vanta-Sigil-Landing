@@ -66,7 +66,7 @@ export default function Process() {
       <div className="px-[var(--gutter)]">
         <SectionHead n="04" label="Procesos" aside="Diseño / Piel / Tela / Entrega" />
         <div className="mt-16 grid grid-cols-12 items-end gap-y-8 md:mt-24">
-          <h2 className="t-display col-span-12 text-[8vw] md:col-span-8 md:text-[5.5vw]">
+          <h2 className="t-display col-span-12 text-[19vw] md:col-span-8 md:text-[11vw]">
             <SplitLines lines={["Procesos"]} />
           </h2>
           <Reveal className="col-span-12 md:col-span-3 md:col-start-10">

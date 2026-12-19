@@ -25,7 +25,7 @@ export default function Language() {
       <motion.p
         aria-hidden
         style={{ x: bigX }}
-        className="t-display pointer-events-none absolute left-0 top-[38%] whitespace-nowrap text-[17vw] text-ink-2"
+        className="t-display pointer-events-none absolute left-0 top-[38%] whitespace-nowrap text-[34vw] text-ink-2"
       >
         Sigil — Sigil — Sigil
       </motion.p>
@@ -33,7 +33,7 @@ export default function Language() {
       <div className="relative mt-16 grid grid-cols-12 gap-x-[var(--gutter)] md:mt-24">
         {/* title column */}
         <div className="col-span-12 md:col-span-5">
-          <h2 className="t-display text-[8.5vw] md:text-[3.3vw]">
+          <h2 className="t-display text-[17vw] md:text-[9vw]">
             <SplitLines lines={["Visual", "Language"]} />
           </h2>
           <Reveal delay={0.2} className="mt-10 md:ml-[20%]">

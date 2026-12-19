@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Archivo, Kode_Mono } from "next/font/google";
-import localFont from "next/font/local";
 import "./globals.css";
 import SmoothScroll from "./components/SmoothScroll";
 import Nav from "./components/Nav";
@@ -14,13 +13,6 @@ const archivo = Archivo({
 const kodeMono = Kode_Mono({
   variable: "--font-kode-mono",
   subsets: ["latin"],
-});
-
-// Akony by Vladimir Klenov — free for commercial use (app/fonts/AKONY-License.txt)
-const akony = localFont({
-  src: "./fonts/akony.woff2",
-  variable: "--font-akony",
-  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -44,7 +36,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" className={`${archivo.variable} ${kodeMono.variable} ${akony.variable}`}>
+    <html lang="es" className={`${archivo.variable} ${kodeMono.variable}`}>
       <body>
         <SmoothScroll />
         <Nav />

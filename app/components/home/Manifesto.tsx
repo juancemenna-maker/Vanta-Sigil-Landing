@@ -30,7 +30,7 @@ export default function Manifesto() {
           •●• <br />
           <span className="mt-2 inline-block">Manifesto</span>
         </p>
-        <h2 className="t-display col-span-12 text-[8vw] md:col-span-9 md:text-[6vw]">
+        <h2 className="t-display col-span-12 text-[19vw] md:col-span-9 md:text-[12.5vw]">
           {WORDS.map((w, i) => (
             <Word key={w} word={w} i={i} progress={scrollYProgress} />
           ))}

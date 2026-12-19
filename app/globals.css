@@ -21,7 +21,7 @@
   --color-smoke: var(--smoke);
   --color-oxide: var(--oxide);
   --color-paper: var(--paper);
-  --font-display: var(--font-akony);
+  --font-display: var(--font-archivo);
   --font-mono: var(--font-kode-mono);
   --font-sans: var(--font-archivo);
 }
@@ -50,13 +50,14 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-stopped { overflow: hidden; }
 
 /* ── TYPE SYSTEM ──────────────────────────────────────── */
-/* Display: Akony — extended, heavy, uppercase. Always large, with air around it. */
+/* Display: Archivo condensed, sculptural, uppercase. */
 .t-display {
-  font-family: var(--font-akony), var(--font-archivo), sans-serif;
-  font-weight: 400;
+  font-family: var(--font-archivo);
+  font-stretch: 62%;
+  font-weight: 600;
   text-transform: uppercase;
-  line-height: 0.95;
-  letter-spacing: 0.01em;
+  line-height: 0.82;
+  letter-spacing: -0.01em;
 }
 .t-wide {
   font-family: var(--font-archivo);

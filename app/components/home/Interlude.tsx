@@ -52,13 +52,13 @@ export default function Interlude({
 
       <motion.p
         style={reduce ? undefined : { y: topY, opacity: txtOpacity }}
-        className="t-display absolute inset-x-0 top-[12vh] text-center text-[6.5vw] text-bone [text-shadow:0_0_40px_rgba(11,11,10,0.55)]"
+        className="t-display absolute inset-x-0 top-[12vh] text-center text-[13vw] text-bone [text-shadow:0_0_40px_rgba(11,11,10,0.55)]"
       >
         {top}
       </motion.p>
       <motion.p
         style={reduce ? undefined : { y: botY, opacity: txtOpacity }}
-        className="t-display absolute inset-x-0 top-[calc(12vh+6.6vw)] text-center text-[6.5vw] text-bone [text-shadow:0_0_40px_rgba(11,11,10,0.55)]"
+        className="t-display absolute inset-x-0 top-[calc(12vh+11.5vw)] text-center text-[13vw] text-bone [text-shadow:0_0_40px_rgba(11,11,10,0.55)]"
       >
         {bottom}
       </motion.p>
