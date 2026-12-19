@@ -413,7 +413,7 @@ export const heroExtras: {
   {
     src: "/images/brand/sigil_metal.webp",
     cap: "Vanta Sigil — sigil",
-    order: 4,
+    order: 0, // opens the intro
     brightness: 1,
     contain: true,
   },
