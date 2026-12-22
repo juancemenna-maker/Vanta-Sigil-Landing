@@ -113,7 +113,7 @@ function Loader({ onDone }: { onDone: () => void }) {
         transition={{ delay: 0.7, duration: 0.8 }}
         className="t-label mt-8 text-ash"
       >
-        Hecho con intención.
+        Built with intention.
       </motion.p>
       <span className="t-label absolute bottom-6 right-[var(--gutter)] tabular-nums text-ash">
         {String(n).padStart(3, "0")}
@@ -246,7 +246,7 @@ export default function Intro() {
           transition={{ duration: 1.2, delay: 1.1 }}
           className="t-label absolute right-[var(--gutter)] top-1/2 hidden -translate-y-1/2 text-bone/80 [writing-mode:vertical-rl] md:block"
         >
-          Hecho con intención. &nbsp;•●•
+          Built with intention. &nbsp;•●•
         </motion.p>
 
         {/* giant title */}

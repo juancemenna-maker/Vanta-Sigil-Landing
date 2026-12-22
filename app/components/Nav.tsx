@@ -81,7 +81,7 @@ export default function Nav() {
                 transition={{ duration: 0.4 }}
                 className="t-label block text-ash"
               >
-                {current || "Hecho con intención."}
+                {current || "Built with intention."}
               </motion.span>
             </AnimatePresence>
           </div>

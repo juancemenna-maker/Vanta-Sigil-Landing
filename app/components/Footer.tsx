@@ -8,9 +8,9 @@ export default function Footer() {
         <div className="col-span-12 md:col-span-5">
           <p className="t-label text-ash">07 / Contacto</p>
           <p className="t-wide mt-10 text-[clamp(22px,2.6vw,40px)] leading-[1.1]">
-            Hecho con
+            Built with
             <br />
-            intención.
+            intention.
           </p>
         </div>
         <div className="col-span-6 md:col-span-2 md:col-start-7">

@@ -3,7 +3,7 @@
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { useRef } from "react";
 
-const WORDS = ["Hecho", "con", "intención."];
+const WORDS = ["Built", "with", "intention."];
 
 function Word({ word, i, progress }: { word: string; i: number; progress: MotionValue<number> }) {
   const start = 0.15 + i * 0.15;
