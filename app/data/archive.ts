@@ -49,6 +49,7 @@ export interface Piece {
 const o = (f: string) => `/images/objects/${f}`;
 const ars = (n: number) => `$${n.toLocaleString("es-AR")}`;
 const PRINT = 40000;
+const PRINT_EDITION = "Serie de 30 — numeradas";
 
 // Synced with the content sheet ("Vanta Sigil — Contenido real", tab Piezas).
 const allPieces: Piece[] = [
@@ -184,6 +185,7 @@ const allPieces: Piece[] = [
     category: "prints",
     drop: "000-black-signal",
     year: "2026",
+    edition: PRINT_EDITION,
     medium: "Diseño digital impreso en papel 180 g",
     note: "Consultar medidas disponibles.",
     price: ars(PRINT),
@@ -198,6 +200,7 @@ const allPieces: Piece[] = [
     category: "prints",
     drop: "000-black-signal",
     year: "2026",
+    edition: PRINT_EDITION,
     medium: "Diseño digital impreso en papel 180 g",
     note: "Consultar medidas disponibles.",
     price: ars(PRINT),
@@ -212,6 +215,7 @@ const allPieces: Piece[] = [
     category: "prints",
     drop: "1312-series",
     year: "2026",
+    edition: PRINT_EDITION,
     medium: "Diseño digital impreso en papel 180 g",
     note: "Consultar medidas disponibles.",
     price: ars(PRINT),
@@ -226,6 +230,7 @@ const allPieces: Piece[] = [
     category: "prints",
     drop: "1312-series",
     year: "2026",
+    edition: PRINT_EDITION,
     medium: "Diseño digital impreso en papel 180 g",
     note: "Consultar medidas disponibles.",
     price: ars(PRINT),
@@ -239,6 +244,7 @@ const allPieces: Piece[] = [
     category: "prints",
     drop: "1312-series",
     year: "2026",
+    edition: PRINT_EDITION,
     medium: "Diseño digital impreso en papel 180 g",
     note: "Consultar medidas disponibles.",
     price: ars(PRINT),
@@ -251,6 +257,7 @@ const allPieces: Piece[] = [
     title: "Thailand — Want To Do",
     category: "prints",
     year: "2026",
+    edition: PRINT_EDITION,
     medium: "Tinta Vanta Black",
     note: "Diseños originales de la comunidad Lanna, norte de Tailandia.",
     status: "available",
@@ -265,6 +272,7 @@ const allPieces: Piece[] = [
     category: "prints",
     drop: "000-black-signal",
     year: "2026",
+    edition: PRINT_EDITION,
     medium: "Diseño digital impreso en papel 180 g",
     note: "Consultar medidas disponibles.",
     status: "sold",
@@ -280,6 +288,7 @@ const allPieces: Piece[] = [
     category: "prints",
     drop: "1312-series",
     year: "2026",
+    edition: PRINT_EDITION,
     medium: "Diseño digital impreso en papel 180 g",
     note: "Consultar medidas disponibles.",
     status: "sold",
@@ -293,6 +302,7 @@ const allPieces: Piece[] = [
     category: "prints",
     drop: "1312-series",
     year: "2026",
+    edition: PRINT_EDITION,
     medium: "Diseño digital impreso en papel 180 g",
     note: "Consultar medidas disponibles.",
     status: "available",

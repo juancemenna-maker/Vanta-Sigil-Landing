@@ -99,8 +99,8 @@ export default function ArchiveView({ initial }: { initial: Filter }) {
                     )}
                   </div>
                   <div className="mt-3 flex justify-between gap-2">
-                    <span className="t-label text-ash">{p.code}</span>
-                    <span className="t-label text-ash">{p.edition}</span>
+                    <span className="t-label shrink-0 whitespace-nowrap text-ash">{p.code}</span>
+                    <span className="t-label hidden truncate text-right text-ash md:block">{p.edition}</span>
                   </div>
                   <p className="t-label mt-1 link-line inline">{p.title}</p>
                   <div className="mt-1">
