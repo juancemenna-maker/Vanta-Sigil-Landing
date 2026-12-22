@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { categoryLabels, getDrop, getPiece, PAYMENT_LINK, pieces, statusLabels, WHATSAPP } from "@/app/data/archive";
+import { categoryLabels, getDrop, getPiece, pieces, statusLabels, WHATSAPP } from "@/app/data/archive";
 import { StatusDot } from "@/app/components/ui";
 import Footer from "@/app/components/Footer";
 import PieceGallery from "./PieceGallery";
@@ -25,7 +25,6 @@ export default async function PiecePage({ params }: { params: Promise<{ id: stri
   const next = idx < pieces.length - 1 ? pieces[idx + 1] : null;
   const prev = idx > 0 ? pieces[idx - 1] : null;
   const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Hola! Me interesa ${p.code} — ${p.title}.`)}`;
-  const buyable = p.status === "available" && p.price?.startsWith("$");
 
   return (
     <main>
@@ -37,14 +36,18 @@ export default async function PiecePage({ params }: { params: Promise<{ id: stri
         <aside className="col-span-12 mt-10 md:col-span-4 md:col-start-9 md:mt-0">
           <div className="md:sticky md:top-28">
             <Link href={`/archive?cat=${p.category}`} className="t-label link-line text-ash">
-              ← Archive / {categoryLabels[p.category]}
+              ← Archivo / {categoryLabels[p.category]}
             </Link>
             <p className="t-label mt-10 text-ash">{p.code}</p>
             <h1 className="t-display mt-2 text-[16vw] md:text-[5.6vw]">{p.title}</h1>
 
             <dl className="mt-10 grid grid-cols-3 gap-y-3 border-t border-smoke pt-4">
-              <dt className="t-label text-ash">Edición</dt>
-              <dd className="t-label col-span-2">{p.edition}</dd>
+              {p.edition && (
+                <>
+                  <dt className="t-label text-ash">Edición</dt>
+                  <dd className="t-label col-span-2">{p.edition}</dd>
+                </>
+              )}
               {p.medium && (
                 <>
                   <dt className="t-label text-ash">Técnica</dt>
@@ -70,17 +73,13 @@ export default async function PiecePage({ params }: { params: Promise<{ id: stri
             <div className="mt-10 border-t border-smoke pt-6">
               <div className="flex items-baseline justify-between">
                 <span className="t-label text-ash">Precio</span>
-                <span className="t-wide text-[22px]">{p.price ?? "—"}</span>
+                <span className="t-wide text-[22px]">{p.status === "sold" ? "—" : p.price ?? "—"}</span>
               </div>
               <div className="mt-6 flex flex-col gap-3">
-                {buyable && (
-                  <a href={PAYMENT_LINK} target="_blank" rel="noopener noreferrer" className="t-label flex justify-between bg-bone px-6 py-4 text-ink transition hover:bg-white">
-                    Adquirir <span>→</span>
-                  </a>
-                )}
-                {p.status === "available" && !buyable && (
+                {/* Until each piece has its own payment link, buying goes through WhatsApp. */}
+                {p.status === "available" && (
                   <a href={wa} target="_blank" rel="noopener noreferrer" className="t-label flex justify-between bg-bone px-6 py-4 text-ink transition hover:bg-white">
-                    {p.category === "flash" ? "Reservar diseño" : "Consultar pieza"} <span>→</span>
+                    {p.category === "flash" ? "Reservar diseño" : "Consultar por WhatsApp"} <span>→</span>
                   </a>
                 )}
                 {p.status === "upcoming" && (
@@ -90,14 +89,15 @@ export default async function PiecePage({ params }: { params: Promise<{ id: stri
                 )}
                 {(p.status === "sold" || p.status === "reserved") && (
                   <p className="t-label border border-smoke px-6 py-4 text-ash">
-                    {p.status === "sold" ? "Esta pieza ya encontró su lugar. Queda en el archivo." : "Pieza reservada."}
+                    {p.status === "sold" ? "Esta pieza ya encontró su lugar." : "Pieza reservada."}
                   </p>
                 )}
-                <a href={wa} target="_blank" rel="noopener noreferrer" className="t-label link-line self-start text-ash">
-                  Preguntar por WhatsApp
-                </a>
+                {p.status !== "available" && (
+                  <a href={wa} target="_blank" rel="noopener noreferrer" className="t-label link-line self-start text-ash">
+                    Preguntar por WhatsApp
+                  </a>
+                )}
               </div>
-              <p className="t-label mt-8 text-ash">Envíos a todo el país. Cada pieza incluye certificado numerado.</p>
             </div>
           </div>
         </aside>
@@ -106,11 +106,11 @@ export default async function PiecePage({ params }: { params: Promise<{ id: stri
       <nav className="grid grid-cols-2 border-y border-smoke bg-ink">
         <Link href={prev ? `/archive/${prev.id}` : "/archive"} className="group border-r border-smoke px-[var(--gutter)] py-10">
           <span className="t-label text-ash">← {prev ? prev.code : "Inicio del archivo"}</span>
-          <span className="t-display mt-2 block text-[7vw] transition group-hover:-translate-x-2 md:text-[3.5vw]">{prev ? prev.title : "Archive"}</span>
+          <span className="t-display mt-2 block text-[7vw] transition group-hover:-translate-x-2 md:text-[3.5vw]">{prev ? prev.title : "Archivo"}</span>
         </Link>
         <Link href={next ? `/archive/${next.id}` : "/archive"} className="group px-[var(--gutter)] py-10 text-right">
           <span className="t-label text-ash">{next ? next.code : "Fin del archivo"} →</span>
-          <span className="t-display mt-2 block text-[7vw] transition group-hover:translate-x-2 md:text-[3.5vw]">{next ? next.title : "Archive"}</span>
+          <span className="t-display mt-2 block text-[7vw] transition group-hover:translate-x-2 md:text-[3.5vw]">{next ? next.title : "Archivo"}</span>
         </Link>
       </nav>
       <Footer />

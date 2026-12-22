@@ -18,8 +18,8 @@ export default function Language() {
   const bigX = useTransform(p, [0, 1], ["10%", "-30%"]);
 
   return (
-    <section ref={ref} id="language" data-section="02 — Visual Language" className="relative overflow-hidden bg-ink px-[var(--gutter)] pb-40 pt-10">
-      <SectionHead n="02" label="Visual Language" aside="Sigils / Characters / Automatic writing" />
+    <section ref={ref} id="language" data-section="02 — Lenguaje visual" className="relative overflow-hidden bg-ink px-[var(--gutter)] pb-40 pt-10">
+      <SectionHead n="02" label="Lenguaje visual" aside="Sigilos / Personajes / Escritura automática" />
 
       {/* running giant word behind the collage */}
       <motion.p
@@ -34,12 +34,12 @@ export default function Language() {
         {/* title column */}
         <div className="col-span-12 md:col-span-5">
           <h2 className="t-display text-[17vw] md:text-[9vw]">
-            <SplitLines lines={["Visual", "Language"]} />
+            <SplitLines lines={["Lenguaje", "visual"]} />
           </h2>
           <Reveal delay={0.2} className="mt-10 md:ml-[20%]">
             <p className="t-body">
-              Antes de la prenda y antes del tatuaje, está el signo. Sigilos dibujados en escritura automática,
-              personajes propios y estructuras simétricas que funcionan como un alfabeto privado.
+              Antes de la prenda y antes del tatuaje, está el signo. Símbolos orgánicos y geométricos dibujados en
+              escritura automática, personajes propios y estructuras que funcionan como alfabeto privado.
             </p>
           </Reveal>
         </div>
@@ -51,7 +51,7 @@ export default function Language() {
           </Curtain>
           <figcaption className="t-label mt-3 flex justify-between text-ash">
             <span>Fig. 02.1 — Want To Do</span>
-            <span>Tinta digital</span>
+            <span>Disponible para tatuar</span>
           </figcaption>
         </motion.figure>
 
@@ -76,7 +76,7 @@ export default function Language() {
           <Curtain className="relative aspect-[5/7] w-full overflow-hidden" delay={0.15}>
             <Image src={o("THAILAND-WANTODO.webp")} alt="Personaje sobre periódico tailandés" fill sizes="25vw" className="object-cover grayscale" />
           </Curtain>
-          <figcaption className="t-label mt-2 text-ash">Fig. 02.4 — Bangkok, papel encontrado</figcaption>
+          <figcaption className="t-label mt-2 text-ash">Fig. 02.4 — Diseños Lanna, disponibles</figcaption>
         </motion.figure>
 
         {/* E — ancient tech strip, full bleed-ish */}
@@ -84,7 +84,7 @@ export default function Language() {
           <Curtain className="relative aspect-[1536/700] w-full overflow-hidden" from="left">
             <Image src={o("black_ancient_tech.webp")} alt="Ancient Tech" fill sizes="35vw" className="object-cover" />
           </Curtain>
-          <figcaption className="t-label mt-2 text-ash">Fig. 02.5 — Ancient Tech</figcaption>
+          <figcaption className="t-label mt-2 text-ash">Fig. 02.5 — Ancient Tech, print disponible</figcaption>
         </motion.figure>
       </div>
 

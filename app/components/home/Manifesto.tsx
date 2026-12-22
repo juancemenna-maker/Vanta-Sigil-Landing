@@ -3,7 +3,7 @@
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { useRef } from "react";
 
-const WORDS = ["Built", "with", "intention."];
+const WORDS = ["Hecho", "con", "intención."];
 
 function Word({ word, i, progress }: { word: string; i: number; progress: MotionValue<number> }) {
   const start = 0.15 + i * 0.15;
@@ -28,7 +28,7 @@ export default function Manifesto() {
       <div className="grid grid-cols-12">
         <p className="t-label col-span-12 mb-16 text-ash md:col-span-3 md:mb-0">
           •●• <br />
-          <span className="mt-2 inline-block">Manifesto</span>
+          <span className="mt-2 inline-block">Manifiesto</span>
         </p>
         <h2 className="t-display col-span-12 text-[19vw] md:col-span-9 md:text-[12.5vw]">
           {WORDS.map((w, i) => (
@@ -43,14 +43,14 @@ export default function Manifesto() {
         />
         <p className="t-body col-span-12 md:col-span-4 md:col-start-4">
           Vanta Sigil es un proyecto independiente de arte contemporáneo. Un lenguaje de símbolos que se mueve entre la
-          piel, la tela, el papel y el sonido. Nada es merch: cada pieza es una decisión.
+          piel, la tela, el papel y el sonido.
         </p>
         <p className="t-label col-span-12 text-ash md:col-span-2 md:col-start-9 md:text-right">
-          Tattoo — Apparel
+          Tatuaje — Ropa
           <br />
-          Prints — Objects
+          Prints — Objetos
           <br />
-          Sound
+          Sonido
         </p>
       </div>
     </section>

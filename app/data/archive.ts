@@ -1,6 +1,5 @@
-// VANTA SIGIL — single source of truth for the mockup.
-// Pieces are synced with the content sheet. Drops, sound and brand copy still
-// carry `// MOCK` placeholders until those tabs are filled in.
+// VANTA SIGIL — single source of truth for the site.
+// Synced with the content sheet ("Vanta Sigil — Contenido real").
 
 export const PAYMENT_LINK = "https://link.mercadopago.com.ar/vantasigilproduct";
 export const WHATSAPP = "5491167339927";
@@ -11,16 +10,16 @@ export type Category = "apparel" | "prints" | "objects" | "flash";
 export type Status = "available" | "reserved" | "sold" | "upcoming";
 
 export const categoryLabels: Record<Category, string> = {
-  apparel: "Apparel",
+  apparel: "Ropa",
   prints: "Prints",
-  objects: "Objects",
+  objects: "Objetos",
   flash: "Flash",
 };
 
 export const statusLabels: Record<Status, string> = {
   available: "Disponible",
   reserved: "Reservada",
-  sold: "Ida",
+  sold: "Vendida",
   upcoming: "Próximamente",
 };
 
@@ -34,7 +33,7 @@ export interface Piece {
   category: Category;
   drop?: string; // drop slug
   year: string;
-  edition: string; // "1/1", "ED. 30"
+  edition?: string; // "1/1"; prints have no edition until it is defined
   medium?: string;
   price?: string;
   status: Status;
@@ -63,7 +62,7 @@ const allPieces: Piece[] = [
     edition: "1/1",
     medium: "Lavandina sobre gorra Adidas Originals vintage. Pincel fino y desteñido rústico.",
     price: ars(55000),
-    status: "available",
+    status: "sold",
     // first = campaign look (intro + Apparel carousel), second = product shot
     images: [
       o("solar_bleach_look.webp"),
@@ -89,7 +88,7 @@ const allPieces: Piece[] = [
     status: "upcoming",
     images: [o("drop001_alientech_shirt.webp")],
     note: "Los sigilos nacieron como escritura automática sobre un canvas digital en blanco. Después se trasladaron a la tela y se bordaron: así quedó diseñada la prenda.",
-    show: ["apparel"],
+    hidden: true, // "No salió"
   },
   {
     id: "buzo-sakyant-centiped",
@@ -98,8 +97,9 @@ const allPieces: Piece[] = [
     category: "apparel",
     year: "2026",
     edition: "1/1",
-    medium: "Pintura para tela negra, aplicada a mano con aplicador punta aguja",
+    medium: "Pintura para tela negra, aplicada a mano con aplicador punta aguja, freehand",
     status: "sold",
+    note: "Mantras de protección originales — Old Thai Language.",
     images: [
       o("buzo_sakyant_centiped.webp"),
       o("buzo_sakyant_centiped_detalle1.webp"),
@@ -114,6 +114,7 @@ const allPieces: Piece[] = [
     category: "apparel",
     year: "2026",
     edition: "1/1",
+    medium: "Pintura para tela aplicada a mano alzada con aplicador punta aguja, sin stencil. Desteñido rústico.",
     status: "sold",
     images: [
       o("gorra_vanished_mantras.webp"),
@@ -133,7 +134,7 @@ const allPieces: Piece[] = [
     medium: "Bordado + lavandina sobre frisa",
     status: "sold",
     images: [o("vantahoodie.webp"), o("vanta_hoodie_closeup.webp"), o("vanta_full_concept.webp")],
-    show: ["apparel"],
+    hidden: true,
   },
   {
     id: "elephants-shirt",
@@ -183,8 +184,8 @@ const allPieces: Piece[] = [
     category: "prints",
     drop: "000-black-signal",
     year: "2026",
-    edition: "ED. 30",
-    medium: "Giclée sobre papel algodón",
+    medium: "Diseño digital impreso en papel 180 g",
+    note: "Consultar medidas disponibles.",
     price: ars(PRINT),
     status: "available",
     images: [o("black_grey_arabprint.webp")],
@@ -197,8 +198,8 @@ const allPieces: Piece[] = [
     category: "prints",
     drop: "000-black-signal",
     year: "2026",
-    edition: "ED. 30",
-    medium: "Giclée sobre papel algodón",
+    medium: "Diseño digital impreso en papel 180 g",
+    note: "Consultar medidas disponibles.",
     price: ars(PRINT),
     status: "available",
     images: [o("metal_elephants.webp")],
@@ -211,8 +212,8 @@ const allPieces: Piece[] = [
     category: "prints",
     drop: "1312-series",
     year: "2026",
-    edition: "ED. 50",
-    medium: "Print digital, A3",
+    medium: "Diseño digital impreso en papel 180 g",
+    note: "Consultar medidas disponibles.",
     price: ars(PRINT),
     status: "available",
     images: [o("bunniesstreet.webp")],
@@ -225,8 +226,8 @@ const allPieces: Piece[] = [
     category: "prints",
     drop: "1312-series",
     year: "2026",
-    edition: "ED. 50",
-    medium: "Print digital, A3",
+    medium: "Diseño digital impreso en papel 180 g",
+    note: "Consultar medidas disponibles.",
     price: ars(PRINT),
     status: "available",
     images: [o("bunniesjapanese.webp")],
@@ -238,8 +239,8 @@ const allPieces: Piece[] = [
     category: "prints",
     drop: "1312-series",
     year: "2026",
-    edition: "ED. 50",
-    medium: "Print digital, A3",
+    medium: "Diseño digital impreso en papel 180 g",
+    note: "Consultar medidas disponibles.",
     price: ars(PRINT),
     status: "available",
     images: [o("y2k.webp")],
@@ -250,8 +251,8 @@ const allPieces: Piece[] = [
     title: "Thailand — Want To Do",
     category: "prints",
     year: "2026",
-    edition: "ED. 20",
-    medium: "Tinta sobre periódico tailandés, reproducción",
+    medium: "Tinta Vanta Black",
+    note: "Diseños originales de la comunidad Lanna, norte de Tailandia.",
     status: "available",
     price: "Consultar",
     images: [o("THAILAND-WANTODO.webp"), o("wantodos.30.5.webp")],
@@ -264,8 +265,8 @@ const allPieces: Piece[] = [
     category: "prints",
     drop: "000-black-signal",
     year: "2026",
-    edition: "ED. 30",
-    medium: "Giclée sobre papel algodón",
+    medium: "Diseño digital impreso en papel 180 g",
+    note: "Consultar medidas disponibles.",
     status: "sold",
     images: [o("black_ancient_tech.webp")],
     // not listed as a piece, but the artwork stays in the Visual Language collage
@@ -279,8 +280,8 @@ const allPieces: Piece[] = [
     category: "prints",
     drop: "1312-series",
     year: "2026",
-    edition: "ED. 50",
-    medium: "Print digital, A3",
+    medium: "Diseño digital impreso en papel 180 g",
+    note: "Consultar medidas disponibles.",
     status: "sold",
     images: [o("bunniescandy.webp")],
     hidden: true,
@@ -292,8 +293,8 @@ const allPieces: Piece[] = [
     category: "prints",
     drop: "1312-series",
     year: "2026",
-    edition: "ED. 50",
-    medium: "Print digital, A3",
+    medium: "Diseño digital impreso en papel 180 g",
+    note: "Consultar medidas disponibles.",
     status: "available",
     images: [o("bunniescyberpunk(1).webp")],
     hidden: true,
@@ -371,8 +372,8 @@ const allPieces: Piece[] = [
     category: "objects",
     drop: "002-concrete",
     year: "2026",
-    edition: "ED. 12",
     medium: "Caja serigrafiada, sello y lacre",
+    note: "Así recibís tus piezas.",
     status: "upcoming",
     images: [o("vanta_boxes_closeup.webp"), o("vanta_photo_studio_staff.webp")],
   },
@@ -455,8 +456,8 @@ export const processSteps: ProcessStep[] = [
   },
   {
     stage: "Entrega",
-    title: "Sellada, una por una",
-    text: "Cada pieza sale embolsada a mano, lista para su dueño.",
+    title: "",
+    text: "",
     image: "/images/process/entrega_bolsa.webp",
   },
 ];
@@ -478,23 +479,22 @@ export interface Drop {
   title: string;
   subtitle: string;
   date: string;
-  status: "archived" | "live" | "upcoming";
-  releaseAt?: string; // ISO, for upcoming countdown
+  status: "archived" | "live" | "vision";
+  hidden?: boolean;
   theme: DropTheme;
   cover: string;
   gallery: string[];
   statement: string;
 }
 
-export const drops: Drop[] = [
+const allDrops: Drop[] = [
   {
     slug: "002-concrete",
     number: "002",
     title: "Concrete",
-    subtitle: "Next drop",
-    date: "12.2026", // MOCK
-    status: "upcoming",
-    releaseAt: "2026-12-20T21:00:00-03:00", // MOCK
+    subtitle: "Visión del próximo drop",
+    date: "Sin fecha",
+    status: "vision",
     theme: "concrete",
     cover: o("vantahoodie.webp"),
     gallery: [
@@ -504,49 +504,51 @@ export const drops: Drop[] = [
       o("vanta_photo_studio_staff.webp"),
     ],
     statement:
-      "Piezas pesadas, superficies lavadas, estructuras que se sostienen solas. Una cápsula pensada como arquitectura para el cuerpo.", // MOCK
+      "Piezas pesadas, superficies lavadas. Una cápsula pensada como arquitectura para el cuerpo."
   },
   {
     slug: "001-alien-tech",
     number: "001",
     title: "Alien Tech",
-    subtitle: "First apparel drop",
-    date: "2026", // MOCK
+    subtitle: "Primer drop de ropa",
+    date: "2026",
     status: "archived",
+    hidden: true, // its pieces never came out
     theme: "forest",
     cover: o("drop001_alientech_shirt.webp"),
     gallery: [],
     statement:
-      "Tecnología antigua leída como si viniera de otro lugar. Prendas intervenidas a mano, una por una, sin molde.", // MOCK
+      "Tecnología antigua leída como si viniera de otro lugar. Prendas intervenidas a mano, una por una, sin molde.",
   },
   {
     slug: "1312-series",
     number: "P—01",
     title: "1312",
-    subtitle: "Print series",
-    date: "2026", // MOCK
+    subtitle: "Serie de prints",
+    date: "2026",
     status: "live",
     theme: "paper",
     cover: o("bunniesstreet.webp"),
     gallery: [o("bunniesjapanese.webp"), o("y2k.webp")],
     statement:
-      "Personajes propios en loop. Una serie de prints que toma el lenguaje del sticker, la calle y el arcade.", // MOCK
+      "Personajes propios en loop. Una serie de prints que toma el lenguaje del sticker, la calle y el arcade.",
   },
   {
     slug: "000-black-signal",
     number: "P—00",
     title: "Black Signal",
-    subtitle: "Print series",
-    date: "2026", // MOCK
+    subtitle: "Serie de prints",
+    date: "2026",
     status: "live",
     theme: "signal",
     cover: o("metal_elephants.webp"),
     gallery: [o("black_grey_arabprint.webp"), o("metal_elephants.webp")],
     statement:
-      "Simetrías, caligrafías inventadas y estructuras que parecen máquinas rituales. Gris sobre negro.", // MOCK
+      "Simetrías, caligrafías inventadas y estructuras que parecen máquinas rituales. Gris sobre negro.",
   },
 ];
 
+export const drops = allDrops.filter((d) => !d.hidden);
 export const getDrop = (slug: string) => drops.find((d) => d.slug === slug);
 
 // ── TATTOO ────────────────────────────────────────────────
@@ -568,12 +570,4 @@ export const tattoos = [
   { src: w("bunnie.jpeg"), title: "Bunnie", zone: "Antebrazo" },
   { src: w("khangi.webp"), title: "Khangi", zone: "Rodilla" },
   { src: w("mc-employee.webp"), title: "Character", zone: "Antebrazo" },
-];
-
-// ── SOUND ─────────────────────────────────────────────────
-// MOCK — placeholder transmissions to test the music layer.
-export const transmissions = [
-  { n: "T—03", title: "Ritual Machinery", genre: "Tekno", len: "62:10" },
-  { n: "T—02", title: "Concrete Frequencies", genre: "Darkpsy", len: "74:42" },
-  { n: "T—01", title: "Sigil Session 01", genre: "Industrial", len: "58:03" },
 ];

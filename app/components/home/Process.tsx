@@ -30,7 +30,7 @@ function StepVideo({ step }: { step: ProcessStep }) {
       loop
       playsInline
       preload="none"
-      aria-label={step.title}
+      aria-label={step.title || step.stage}
     >
       <source src={step.video!.webm} type="video/webm" />
       <source src={step.video!.mp4} type="video/mp4" />
@@ -45,15 +45,15 @@ function Step({ step, i }: { step: ProcessStep; i: number }) {
         {step.video ? (
           <StepVideo step={step} />
         ) : (
-          <Image src={step.image!} alt={step.title} fill sizes="(min-width:768px) 24vw, 72vw" className="object-cover" />
+          <Image src={step.image!} alt={step.title || step.stage} fill sizes="(min-width:768px) 24vw, 72vw" className="object-cover" />
         )}
         <span className="t-label absolute left-3 top-3 text-bone mix-blend-difference">{String(i + 1).padStart(2, "0")}</span>
         {step.video && <span className="t-label absolute right-3 top-3 text-bone/80">▶ Video</span>}
       </Curtain>
       <figcaption className="mt-3 border-t border-smoke pt-2">
         <span className="t-label text-ash">{step.stage}</span>
-        <span className="t-wide mt-1 block text-[15px]">{step.title}</span>
-        <span className="t-body mt-2 block text-[13px]">{step.text}</span>
+        {step.title && <span className="t-wide mt-1 block text-[15px]">{step.title}</span>}
+        {step.text && <span className="t-body mt-2 block text-[13px]">{step.text}</span>}
       </figcaption>
     </figure>
   );

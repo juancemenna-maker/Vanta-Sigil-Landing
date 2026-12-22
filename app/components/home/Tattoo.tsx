@@ -105,15 +105,15 @@ export default function Tattoo() {
   const b = tattoos.filter((_, i) => i % 2 === 1);
 
   return (
-    <section id="tattoo" data-section="06 — Tattoo" className="relative bg-ink px-[var(--gutter)] pt-10">
-      <SectionHead n="06" label="Tattoo" aside="Por turno — Buenos Aires / residencias" />
+    <section id="tattoo" data-section="06 — Tatuaje" className="relative bg-ink px-[var(--gutter)] pt-10">
+      <SectionHead n="06" label="Tatuaje" aside="Por turno — Buenos Aires / residencias" />
 
       <div ref={ref} className="mt-16 grid grid-cols-12 gap-x-[var(--gutter)] md:mt-24">
         {/* sticky narrative column */}
         <div className="col-span-12 md:col-span-5">
           <div className="md:sticky md:top-28">
-            <h2 className="t-display text-[19vw] md:text-[10vw]">
-              <SplitLines lines={["Skin as", "surface"]} />
+            <h2 className="t-display text-[19vw] md:text-[8.4vw]">
+              <SplitLines lines={["La piel como", "superficie"]} />
             </h2>
             <Reveal delay={0.15} className="mt-10 grid grid-cols-5 gap-4">
               <p className="t-body col-span-5 md:col-span-4">
@@ -122,7 +122,7 @@ export default function Tattoo() {
               </p>
               <dl className="col-span-5 mt-6 grid grid-cols-2 gap-y-3 border-t border-smoke pt-4 md:col-span-4">
                 <dt className="t-label text-ash">Estilo</dt>
-                <dd className="t-label">Blackwork / Fine line / Sigil</dd>
+                <dd className="t-label">Blackwork / Fine line / Sigils / Ornamental / Ignorant</dd>
                 <dt className="t-label text-ash">Formato</dt>
                 <dd className="t-label">Diseño único — 1/1</dd>
                 <dt className="t-label text-ash">Flash</dt>

@@ -40,7 +40,7 @@ function PieceTag({ id }: { id?: string }) {
     <Link href={`/archive/${p.id}`} className="group/tag mt-3 grid grid-cols-[auto_1fr_auto] items-baseline gap-x-4 border-t border-smoke pt-2">
       <span className="t-label text-ash">{p.code}</span>
       <span className="t-label link-line justify-self-start">{p.title}</span>
-      <StatusDot status={p.status} label={`${p.edition} · ${statusLabels[p.status]}`} />
+      <StatusDot status={p.status} label={[p.edition, statusLabels[p.status]].filter(Boolean).join(" · ")} />
     </Link>
   );
 }
@@ -67,16 +67,16 @@ export default function Apparel() {
 
   return (
     <>
-      <section id="apparel" data-section="03 — Apparel" className="bg-ink px-[var(--gutter)] pt-10">
-        <SectionHead n="03" label="Apparel" aside="Wearable objects — 1/1" />
+      <section id="apparel" data-section="03 — Ropa" className="bg-ink px-[var(--gutter)] pt-10">
+        <SectionHead n="03" label="Ropa" aside="Objetos para vestir — 1/1" />
         <div className="mt-16 grid grid-cols-12 items-end gap-y-8 md:mt-24">
           <h2 className="t-display col-span-12 text-[19vw] md:col-span-8 md:text-[11vw]">
-            <SplitLines lines={["Wearable", "Objects"]} />
+            <SplitLines lines={["Objetos", "para vestir"]} />
           </h2>
           <Reveal className="col-span-12 md:col-span-3 md:col-start-10">
             <p className="t-body">
               Prendas intervenidas a mano con lavandina, pintura y bordado. Sin molde, sin repetición: cada pieza
-              existe una vez y lleva su número.
+              existe una sola vez.
             </p>
             <Link href="/archive?cat=apparel" className="t-label link-line mt-6 inline-block">
               Ver piezas disponibles →
@@ -92,7 +92,7 @@ export default function Apparel() {
             {SLIDES.map((s, i) =>
               s.kind === "text" ? (
                 <div key={i} className="flex h-[72vh] w-[24vw] shrink-0 flex-col justify-between border-l border-smoke pl-6">
-                  <p className="t-label text-ash">Collection note</p>
+                  <p className="t-label text-ash">Nota de colección</p>
                   <div>
                     <p className="t-wide text-[2.4vw] leading-[1.05]">
                       Del trazo
@@ -100,8 +100,8 @@ export default function Apparel() {
                       a la tela.
                     </p>
                     <p className="t-body mt-6 text-[13px]">
-                      Los sigilos nacen como escritura automática sobre un canvas digital en blanco. Después se
-                      trasladan a la prenda y se bordan, uno por uno.
+                      Los símbolos nacen como escritura automática sobre un canvas en blanco, a veces papel, a veces
+                      digital. Después se trasladan a la prenda uno por uno, creando mundos distintos en cada una.
                     </p>
                   </div>
                   <p className="t-label text-ash">•●•</p>
@@ -118,13 +118,13 @@ export default function Apparel() {
               )
             )}
             <Link href="/archive?cat=apparel" className="group flex h-[72vh] w-[22vw] shrink-0 flex-col items-start justify-end border-l border-smoke pl-6">
-              <span className="t-display text-[6vw] transition group-hover:translate-x-2">Archive →</span>
+              <span className="t-display text-[6vw] transition group-hover:translate-x-2">Archivo →</span>
               <span className="t-label mt-3 text-ash">Todas las piezas, vendidas incluidas</span>
             </Link>
           </motion.div>
 
           <div className="absolute inset-x-[var(--gutter)] bottom-6 flex items-center gap-4">
-            <span className="t-label text-ash">Scroll →</span>
+            <span className="t-label text-ash">Deslizá →</span>
             <div className="relative h-px flex-1 bg-smoke">
               <motion.span style={{ scaleX: progress }} className="absolute inset-0 origin-left bg-bone" />
             </div>

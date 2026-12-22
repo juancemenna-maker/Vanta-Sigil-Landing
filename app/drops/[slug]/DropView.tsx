@@ -15,36 +15,6 @@ const THEMES: Record<DropTheme, { bg: string; fg: string; muted: string; line: s
   signal: { bg: "#000000", fg: "#e9e6df", muted: "#76736d", line: "#262624", img: "grayscale(1) contrast(1.1)", heroPos: "50% 50%" },
 };
 
-function Countdown({ at, line }: { at: string; line: string }) {
-  const [now, setNow] = useState<number | null>(null);
-  useEffect(() => {
-    const tick = () => setNow(Date.now());
-    const first = setTimeout(tick, 0);
-    const id = setInterval(tick, 1000);
-    return () => {
-      clearTimeout(first);
-      clearInterval(id);
-    };
-  }, []);
-  const diff = Math.max(0, new Date(at).getTime() - (now ?? 0));
-  const parts = [
-    ["Días", Math.floor(diff / 864e5)],
-    ["Horas", Math.floor(diff / 36e5) % 24],
-    ["Min", Math.floor(diff / 6e4) % 60],
-    ["Seg", Math.floor(diff / 1e3) % 60],
-  ] as const;
-  return (
-    <div className="grid grid-cols-4" style={{ borderTop: `1px solid ${line}` }}>
-      {parts.map(([l, v]) => (
-        <div key={l} className="pt-3">
-          <span className="t-label opacity-60">{l}</span>
-          <span className="t-display block text-[14vw] tabular-nums md:text-[7vw]">{now === null ? "--" : String(v).padStart(2, "0")}</span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 export default function DropView({
   drop,
   items,
@@ -73,7 +43,7 @@ export default function DropView({
     };
   }, [t.bg]);
 
-  const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Quiero acceso anticipado al Drop ${drop.number} — ${drop.title}.`)}`;
+  const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Hola! Quiero que me avisen cuando salga el próximo drop (${drop.title}).`)}`;
   const isPaper = drop.theme === "paper";
 
   return (
@@ -115,8 +85,8 @@ export default function DropView({
           </div>
           <div className="col-span-12 md:col-span-3 md:text-right">
             <StatusDot
-              status={drop.status === "upcoming" ? "upcoming" : drop.status === "live" ? "available" : "sold"}
-              label={drop.status === "upcoming" ? "Próximo" : drop.status === "live" ? "Disponible" : "Archivado"}
+              status={drop.status === "vision" ? "upcoming" : drop.status === "live" ? "available" : "sold"}
+              label={drop.status === "vision" ? "Visión" : drop.status === "live" ? "Disponible" : "Archivado"}
             />
           </div>
         </motion.div>
@@ -124,23 +94,21 @@ export default function DropView({
 
       {/* STATEMENT — minimal */}
       <section className="grid grid-cols-12 px-[var(--gutter)] py-[24vh]">
-        <p className="t-label col-span-12 md:col-span-3" style={{ color: t.muted }}>Statement</p>
+        <p className="t-label col-span-12 md:col-span-3" style={{ color: t.muted }}>Concepto</p>
         <Reveal className="col-span-12 mt-6 md:col-span-7 md:mt-0">
           <p className="t-wide text-[clamp(22px,2.8vw,42px)] leading-[1.15]">{drop.statement}</p>
         </Reveal>
       </section>
 
-      {/* COUNTDOWN for upcoming */}
-      {drop.status === "upcoming" && drop.releaseAt && (
+      {/* VISION: an idea of the next drop, no date yet */}
+      {drop.status === "vision" && (
         <section className="px-[var(--gutter)] pb-[16vh]">
-          <p className="t-label mb-4" style={{ color: t.muted }}>Apertura</p>
-          <Countdown at={drop.releaseAt} line={t.line} />
-          <div className="mt-10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-col gap-4 pt-6 md:flex-row md:items-center md:justify-between" style={{ borderTop: `1px solid ${t.line}` }}>
             <p className="t-body" style={{ color: t.muted }}>
-              Las piezas son 1/1. La lista recibe acceso 24 h antes de la apertura pública.
+              Visión del próximo drop. Todavía sin fecha. Las piezas son 1/1.
             </p>
             <a href={wa} target="_blank" rel="noopener noreferrer" className="t-label flex items-center justify-between gap-10 px-6 py-4" style={{ background: t.fg, color: t.bg }}>
-              Unirme a la lista <span>→</span>
+              Avisarme cuando salga <span>→</span>
             </a>
           </div>
         </section>
@@ -185,7 +153,7 @@ export default function DropView({
               <span className="t-label col-span-4 md:col-span-2" style={{ color: t.muted }}>{p.code}</span>
               <span className="t-display col-span-5 text-[8vw] transition group-hover:translate-x-2 md:col-span-5 md:text-[3.4vw]">{p.title}</span>
               <span className="t-label col-span-6 col-start-4 md:col-span-2 md:col-start-auto" style={{ color: t.muted }}>{p.edition}</span>
-              <span className="t-label col-span-3 text-right md:col-span-2">{p.price ?? statusLabels[p.status]}</span>
+              <span className="t-label col-span-3 text-right md:col-span-2">{p.status === "sold" ? statusLabels.sold : p.price ?? statusLabels[p.status]}</span>
             </Link>
           ))}
         </section>
@@ -205,7 +173,7 @@ export default function DropView({
             <span className="t-label" style={{ color: t.muted }}>
               Último drop · {String(position).padStart(2, "0")} / {String(total).padStart(2, "0")} — Viste todos
             </span>
-            <span className="t-display mt-2 block text-[18vw] transition duration-700 group-hover:translate-x-4 md:text-[9vw]">Archive →</span>
+            <span className="t-display mt-2 block text-[18vw] transition duration-700 group-hover:translate-x-4 md:text-[9vw]">Archivo →</span>
           </Link>
         )}
         <div className="col-span-12 flex flex-col justify-end gap-3 px-[var(--gutter)] pb-10 pt-6 md:col-span-4 md:items-end" style={{ borderLeft: `1px solid ${t.line}` }}>
@@ -213,7 +181,7 @@ export default function DropView({
             ← Volver a Drops
           </Link>
           <Link href="/#tattoo" className="t-label link-line" style={{ color: t.muted }}>
-            Seguir recorriendo: Tattoo ↓
+            Seguir recorriendo: Tatuaje ↓
           </Link>
         </div>
       </nav>

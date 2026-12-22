@@ -3,7 +3,7 @@ import ArchiveView from "./ArchiveView";
 import Footer from "../components/Footer";
 import type { Category } from "../data/archive";
 
-export const metadata: Metadata = { title: "Archive" };
+export const metadata: Metadata = { title: "Archivo" };
 
 export default async function ArchivePage({
   searchParams,

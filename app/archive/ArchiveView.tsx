@@ -30,10 +30,10 @@ export default function ArchiveView({ initial }: { initial: Filter }) {
   };
 
   return (
-    <section data-section="Archive" className="min-h-screen bg-ink px-[var(--gutter)] pb-32 pt-32">
+    <section data-section="Archivo" className="min-h-screen bg-ink px-[var(--gutter)] pb-32 pt-32">
       <div className="grid grid-cols-12 items-end gap-y-6">
         <h1 className="t-display col-span-12 text-[24vw] md:col-span-8 md:text-[15vw]">
-          <SplitLines lines={["Archive"]} animateOnMount />
+          <SplitLines lines={["Archivo"]} animateOnMount />
         </h1>
         <p className="t-body col-span-12 md:col-span-3 md:col-start-10">
           Registro completo de piezas. Las que se fueron se quedan acá, con su número y su fecha.
@@ -95,7 +95,7 @@ export default function ArchiveView({ initial }: { initial: Filter }) {
                       className={`object-cover transition duration-1000 group-hover:scale-[1.04] ${p.status === "sold" ? "opacity-80" : ""}`}
                     />
                     {p.status === "sold" && (
-                      <span className="t-label absolute bottom-2 left-2 bg-ink/80 px-2 py-1 text-bone">Ida</span>
+                      <span className="t-label absolute bottom-2 left-2 bg-ink/80 px-2 py-1 text-bone">Vendida</span>
                     )}
                   </div>
                   <div className="mt-3 flex justify-between gap-2">

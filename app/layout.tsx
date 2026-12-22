@@ -22,15 +22,15 @@ export const metadata: Metadata = {
       : "http://localhost:3000"
   ),
   title: {
-    default: "VANTA SIGIL — Built with intention",
+    default: "VANTA SIGIL — Hecho con intención",
     template: "%s — VANTA SIGIL",
   },
   description:
-    "Proyecto independiente de arte contemporáneo: tatuaje, apparel intervenido, prints y objetos 1/1. Buenos Aires.",
+    "Proyecto independiente de arte contemporáneo: tatuaje, apparel intervenido, prints y objetos 1/1. Buenos Aires, Argentina.",
   openGraph: {
     title: "VANTA SIGIL",
-    description: "Built with intention. Contemporary art / Tattoo / Apparel / Objects.",
-    images: ["/images/objects/vantahoodie.webp"],
+    description: "Hecho con intención. Arte contemporáneo / Tatuaje / Ropa / Objetos.",
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Vanta Sigil" }],
   },
 };
 

@@ -113,12 +113,12 @@ function Loader({ onDone }: { onDone: () => void }) {
         transition={{ delay: 0.7, duration: 0.8 }}
         className="t-label mt-8 text-ash"
       >
-        Built with intention.
+        Hecho con intención.
       </motion.p>
       <span className="t-label absolute bottom-6 right-[var(--gutter)] tabular-nums text-ash">
         {String(n).padStart(3, "0")}
       </span>
-      <span className="t-label absolute bottom-6 left-[var(--gutter)] text-ash">Vanta Sigil — Index 00</span>
+      <span className="t-label absolute bottom-6 left-[var(--gutter)] text-ash">Vanta Sigil — Índice 00</span>
     </motion.div>
   );
 }
@@ -175,7 +175,7 @@ export default function Intro() {
       <section
         ref={ref}
         id="intro"
-        data-section="01 — Intro"
+        data-section="01 — Inicio"
         className="grain relative h-[100svh] min-h-[560px] overflow-hidden bg-ink"
       >
         {/* campaign frames */}
@@ -232,10 +232,10 @@ export default function Intro() {
           className="absolute left-[var(--gutter)] top-[22vh] md:top-[26vh]"
         >
           <p className="t-label max-w-[22ch] text-bone/80">
-            Contemporary art
-            <br />/ Tattoo
-            <br />/ Apparel
-            <br />/ Objects
+            Arte contemporáneo
+            <br />/ Tatuaje
+            <br />/ Ropa
+            <br />/ Objetos
           </p>
         </motion.div>
 
@@ -246,7 +246,7 @@ export default function Intro() {
           transition={{ duration: 1.2, delay: 1.1 }}
           className="t-label absolute right-[var(--gutter)] top-1/2 hidden -translate-y-1/2 text-bone/80 [writing-mode:vertical-rl] md:block"
         >
-          Built with intention. &nbsp;•●•
+          Hecho con intención. &nbsp;•●•
         </motion.p>
 
         {/* giant title */}
@@ -288,7 +288,7 @@ export default function Intro() {
             </motion.span>
           </AnimatePresence>
           <span className="t-label flex items-center gap-3 text-ash">
-            Scroll
+            Deslizá
             <span className="relative block h-px w-10 overflow-hidden bg-smoke">
               <motion.span
                 className="absolute inset-y-0 left-0 w-1/2 bg-bone"

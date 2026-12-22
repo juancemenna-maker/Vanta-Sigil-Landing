@@ -7,7 +7,7 @@ import { useState } from "react";
 import { drops, pieces, piecesIn, statusLabels } from "@/app/data/archive";
 import { Reveal, SectionHead, SplitLines, StatusDot } from "../ui";
 
-const dropStatus = { archived: "Archivado", live: "Disponible", upcoming: "Próximo" } as const;
+const dropStatus = { archived: "Archivado", live: "Disponible", vision: "Visión" } as const;
 
 /** Archive direction: a structured index of releases + cursor-following preview. */
 export default function Drops() {
@@ -21,8 +21,8 @@ export default function Drops() {
   const featured = piecesIn("featured").filter((p) => !p.hidden);
 
   return (
-    <section id="drops" data-section="05 — Drops / Archive" className="relative bg-ink px-[var(--gutter)] pb-40 pt-10">
-      <SectionHead n="05" label="Drops / Archive" aside={`${drops.length} releases — ${pieces.length} piezas`} />
+    <section id="drops" data-section="05 — Drops / Archivo" className="relative bg-ink px-[var(--gutter)] pb-40 pt-10">
+      <SectionHead n="05" label="Drops / Archivo" aside={`${drops.length} lanzamientos — ${pieces.length} piezas`} />
 
       <div className="mt-16 grid grid-cols-12 items-end gap-y-8 md:mt-24">
         <h2 className="t-display col-span-12 text-[19vw] md:col-span-7 md:text-[11vw]">
@@ -30,7 +30,7 @@ export default function Drops() {
         </h2>
         <Reveal className="col-span-12 md:col-span-3 md:col-start-10">
           <p className="t-body">
-            Lanzamientos individuales. Cuando una pieza se va, no se repone: queda en el archivo con su número.
+            Lanzamientos individuales. Cuando una pieza se va, no se repone: queda en el archivo.
           </p>
         </Reveal>
       </div>
@@ -45,7 +45,7 @@ export default function Drops() {
         onMouseLeave={() => setHover(null)}
       >
         <div className="t-label hidden grid-cols-12 border-b border-smoke pb-2 text-ash md:grid">
-          <span className="col-span-1">No.</span>
+          <span className="col-span-1">Nº</span>
           <span className="col-span-5">Título</span>
           <span className="col-span-2">Tipo</span>
           <span className="col-span-2">Fecha</span>
@@ -66,7 +66,7 @@ export default function Drops() {
             <span className="t-label col-span-4 text-ash md:col-span-2">{d.date}</span>
             <span className="col-span-12 col-start-3 md:col-span-2 md:col-start-auto md:text-right">
               <StatusDot
-                status={d.status === "upcoming" ? "upcoming" : d.status === "live" ? "available" : "sold"}
+                status={d.status === "vision" ? "upcoming" : d.status === "live" ? "available" : "sold"}
                 label={dropStatus[d.status]}
               />
             </span>
@@ -121,7 +121,7 @@ export default function Drops() {
               </div>
               <div className="mt-1 flex items-baseline justify-between gap-2">
                 <span className="t-label link-line">{p.title}</span>
-                <span className="t-label">{p.price ?? statusLabels[p.status]}</span>
+                <span className="t-label">{p.status === "sold" ? statusLabels.sold : p.price ?? statusLabels[p.status]}</span>
               </div>
             </Link>
           </Reveal>

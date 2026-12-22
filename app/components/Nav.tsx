@@ -6,16 +6,14 @@ import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { getLenis, scrollToId } from "@/app/lib/scroll";
-import SoundToggle from "./SoundToggle";
 
 const INDEX = [
-  { n: "01", label: "Intro", id: "intro", img: "/images/objects/vantahoodie.webp" },
-  { n: "02", label: "Visual Language", id: "language", img: "/images/objects/varios_wantodo.webp" },
-  { n: "03", label: "Apparel", id: "apparel", img: "/images/objects/vanta_full_concept.webp" },
+  { n: "01", label: "Inicio", id: "intro", img: "/images/objects/solar_bleach_look.webp" },
+  { n: "02", label: "Lenguaje visual", id: "language", img: "/images/objects/varios_wantodo.webp" },
+  { n: "03", label: "Ropa", id: "apparel", img: "/images/objects/buzo_sakyant_centiped.webp" },
   { n: "04", label: "Procesos", id: "process", img: "/images/process/diseno_pierna.webp" },
-  { n: "05", label: "Drops / Archive", id: "drops", img: "/images/objects/metal_elephants.webp" },
-  { n: "06", label: "Tattoo", id: "tattoo", img: "/images/works/linework_pierna.webp" },
-  { n: "07", label: "Sound", id: "sound", img: "/images/objects/gorra_pista.webp" },
+  { n: "05", label: "Drops / Archivo", id: "drops", img: "/images/objects/metal_elephants.webp" },
+  { n: "06", label: "Tatuaje", id: "tattoo", img: "/images/works/linework_pierna.webp" },
 ];
 
 export default function Nav() {
@@ -83,15 +81,14 @@ export default function Nav() {
                 transition={{ duration: 0.4 }}
                 className="t-label block text-ash"
               >
-                {current || "Built with intention."}
+                {current || "Hecho con intención."}
               </motion.span>
             </AnimatePresence>
           </div>
 
           <div className="flex items-center gap-6">
-            <SoundToggle />
             <Link href="/archive" className="t-label link-line hidden sm:inline">
-              Archive
+              Archivo
             </Link>
             <button
               onClick={() => setOpen(true)}
@@ -99,7 +96,7 @@ export default function Nav() {
               aria-expanded={open}
               aria-controls="site-index"
             >
-              Index
+              Índice
             </button>
           </div>
         </div>
@@ -119,7 +116,7 @@ export default function Nav() {
             className="fixed inset-0 z-[60] grid grid-cols-12 bg-ink text-bone"
           >
             <div className="col-span-12 flex items-start justify-between px-[var(--gutter)] pt-4 md:pt-5">
-              <span className="t-wide text-[13px] tracking-[0.18em]">Index</span>
+              <span className="t-wide text-[13px] tracking-[0.18em]">Índice</span>
               <button onClick={() => setOpen(false)} className="t-label link-line">
                 Cerrar [esc]
               </button>
@@ -151,10 +148,10 @@ export default function Nav() {
               </ul>
               <div className="mt-8 flex flex-wrap gap-x-8 gap-y-2">
                 <Link href="/archive" onClick={() => setOpen(false)} className="t-label link-line">
-                  Archive completo →
+                  Archivo completo →
                 </Link>
                 <Link href="/drops/002-concrete" onClick={() => setOpen(false)} className="t-label link-line">
-                  Drop 002 — Concrete
+                  Próximo drop — Concrete
                 </Link>
                 <button onClick={() => go("contact")} className="t-label link-line">
                   Contacto

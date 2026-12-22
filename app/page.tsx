@@ -6,7 +6,6 @@ import Apparel from "./components/home/Apparel";
 import Drops from "./components/home/Drops";
 import Process from "./components/home/Process";
 import Tattoo from "./components/home/Tattoo";
-import Sound from "./components/home/Sound";
 import Footer from "./components/Footer";
 
 // Rhythm: cinematic → minimal → dense → cinematic → dense/horizontal → structured → editorial → minimal
@@ -18,8 +17,8 @@ export default function Home() {
       <Language />
       <Interlude
         src="/images/objects/chakras_espalda.webp"
-        top="The body"
-        bottom="as archive"
+        top="El cuerpo"
+        bottom="como archivo"
         caption="Fig. 03.0 — Chakras. Tatuaje sobre columna."
         position="50% 12%"
       />
@@ -27,7 +26,6 @@ export default function Home() {
       <Process />
       <Drops />
       <Tattoo />
-      <Sound />
       <Footer />
     </main>
   );
