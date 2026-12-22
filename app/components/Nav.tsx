@@ -10,10 +10,11 @@ import { getLenis, scrollToId } from "@/app/lib/scroll";
 const INDEX = [
   { n: "01", label: "Inicio", id: "intro", img: "/images/objects/solar_bleach_look.webp" },
   { n: "02", label: "Lenguaje visual", id: "language", img: "/images/objects/varios_wantodo.webp" },
-  { n: "03", label: "Ropa", id: "apparel", img: "/images/objects/buzo_sakyant_centiped.webp" },
-  { n: "04", label: "Procesos", id: "process", img: "/images/process/diseno_pierna.webp" },
-  { n: "05", label: "Drops / Archivo", id: "drops", img: "/images/objects/metal_elephants.webp" },
-  { n: "06", label: "Tatuaje", id: "tattoo", img: "/images/works/linework_pierna.webp" },
+  { n: "03", label: "Tatuaje", id: "tattoo", img: "/images/works/linework_pierna.webp" },
+  { n: "04", label: "Ropa", id: "apparel", img: "/images/objects/buzo_sakyant_centiped.webp" },
+  { n: "05", label: "Procesos", id: "process", img: "/images/process/diseno_pierna.webp" },
+  { n: "06", label: "Drops / Archivo", id: "drops", img: "/images/objects/metal_elephants.webp" },
+  { n: "07", label: "Solicitar turno", id: "booking", img: "/images/works/chakras.webp" },
 ];
 
 export default function Nav() {

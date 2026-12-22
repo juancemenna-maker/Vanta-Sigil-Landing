@@ -67,8 +67,8 @@ export default function Apparel() {
 
   return (
     <>
-      <section id="apparel" data-section="03 — Ropa" className="bg-ink px-[var(--gutter)] pt-10">
-        <SectionHead n="03" label="Ropa" aside="Objetos para vestir — 1/1" />
+      <section id="apparel" data-section="04 — Ropa" className="bg-ink px-[var(--gutter)] pt-10">
+        <SectionHead n="04" label="Ropa" aside="Objetos para vestir — 1/1" />
         <div className="mt-16 grid grid-cols-12 items-end gap-y-8 md:mt-24">
           <h2 className="t-display col-span-12 text-[19vw] md:col-span-8 md:text-[11vw]">
             <SplitLines lines={["Objetos", "para vestir"]} />

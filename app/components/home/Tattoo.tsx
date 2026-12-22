@@ -105,8 +105,8 @@ export default function Tattoo() {
   const b = tattoos.filter((_, i) => i % 2 === 1);
 
   return (
-    <section id="tattoo" data-section="06 — Tatuaje" className="relative bg-ink px-[var(--gutter)] pt-10">
-      <SectionHead n="06" label="Tatuaje" aside="Por turno — Buenos Aires / residencias" />
+    <section id="tattoo" data-section="03 — Tatuaje" className="relative bg-ink px-[var(--gutter)] pt-10">
+      <SectionHead n="03" label="Tatuaje" aside="Por turno — Buenos Aires / residencias" />
 
       <div ref={ref} className="mt-16 grid grid-cols-12 gap-x-[var(--gutter)] md:mt-24">
         {/* sticky narrative column */}
@@ -154,14 +154,22 @@ export default function Tattoo() {
         </div>
       </div>
 
+    </section>
+  );
+}
+
+/** Tattoo booking: closes the page, right before contact. */
+export function BookingSection() {
+  return (
+    <section id="booking" data-section="07 — Solicitar turno" className="relative bg-ink px-[var(--gutter)] pb-10 pt-40 md:pt-56">
       {/* booking — calm, lots of space */}
-      <div id="booking" className="mt-40 grid grid-cols-12 gap-y-12 border-t border-smoke pt-6 md:mt-56">
+      <div className="grid grid-cols-12 gap-y-12 border-t border-smoke pt-6">
         <div className="col-span-12 md:col-span-4">
           <p className="t-label text-ash">Solicitar turno</p>
           <p className="t-wide mt-8 text-[clamp(26px,3vw,44px)] leading-[1.05]">
-            Contá la idea.
+            Contame
             <br />
-            El resto lo dibujamos.
+            tu idea.
           </p>
         </div>
         <div className="col-span-12 md:col-span-6 md:col-start-7">

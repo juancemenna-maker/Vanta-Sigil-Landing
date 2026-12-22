@@ -62,9 +62,9 @@ function Step({ step, i }: { step: ProcessStep; i: number }) {
 /** Process: from automatic writing to the finished, sealed piece. */
 export default function Process() {
   return (
-    <section id="process" data-section="04 — Procesos" className="bg-ink pb-40 pt-10">
+    <section id="process" data-section="05 — Procesos" className="bg-ink pb-40 pt-10">
       <div className="px-[var(--gutter)]">
-        <SectionHead n="04" label="Procesos" aside="Diseño / Piel / Tela / Entrega" />
+        <SectionHead n="05" label="Procesos" aside="Diseño / Piel / Tela / Entrega" />
         <div className="mt-16 grid grid-cols-12 items-end gap-y-8 md:mt-24">
           <h2 className="t-display col-span-12 text-[19vw] md:col-span-8 md:text-[11vw]">
             <SplitLines lines={["Procesos"]} />

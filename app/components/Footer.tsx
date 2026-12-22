@@ -3,10 +3,10 @@ import { EMAIL, INSTAGRAM, WHATSAPP } from "@/app/data/archive";
 
 export default function Footer() {
   return (
-    <footer id="contact" data-section="07 — Contacto" className="relative overflow-hidden bg-ink px-[var(--gutter)] pt-32">
+    <footer id="contact" data-section="08 — Contacto" className="relative overflow-hidden bg-ink px-[var(--gutter)] pt-32">
       <div className="grid grid-cols-12 gap-y-12 border-t border-smoke pt-6">
         <div className="col-span-12 md:col-span-5">
-          <p className="t-label text-ash">07 / Contacto</p>
+          <p className="t-label text-ash">08 / Contacto</p>
           <p className="t-wide mt-10 text-[clamp(22px,2.6vw,40px)] leading-[1.1]">
             Built with
             <br />
@@ -26,7 +26,7 @@ export default function Footer() {
           <ul className="t-label space-y-2">
             <li><Link className="link-line" href="/archive">Archivo</Link></li>
             <li><Link className="link-line" href="/drops/002-concrete">Próximo drop</Link></li>
-            <li><Link className="link-line" href="/#tattoo">Tatuaje — turnos</Link></li>
+            <li><Link className="link-line" href="/#booking">Solicitar turno</Link></li>
           </ul>
         </div>
         <div className="col-span-12 md:col-span-2 md:text-right">

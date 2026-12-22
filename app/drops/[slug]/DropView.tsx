@@ -180,8 +180,8 @@ export default function DropView({
           <Link href="/#drops" className="t-label flex w-full items-center justify-between gap-6 px-6 py-4 md:w-auto" style={{ background: t.fg, color: t.bg }}>
             ← Volver a Drops
           </Link>
-          <Link href="/#tattoo" className="t-label link-line" style={{ color: t.muted }}>
-            Seguir recorriendo: Tatuaje ↓
+          <Link href="/#booking" className="t-label link-line" style={{ color: t.muted }}>
+            Seguir recorriendo: Solicitar turno ↓
           </Link>
         </div>
       </nav>
